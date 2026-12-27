@@ -1,0 +1,13 @@
+{
+  "name": "sp500-dca",
+  "private": true,
+  "type": "module",
+  "description": "标普500 ETF（SPY）定投策略的历史回测与交互比较",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node scripts/serve.mjs"
+  }
+}

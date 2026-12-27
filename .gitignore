@@ -1,0 +1,6 @@
+.tmp/
+node_modules/
+.playwright-mcp/
+*.log
+.DS_Store
+__pycache__/
