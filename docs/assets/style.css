@@ -1193,3 +1193,257 @@ label select {
     padding-inline: 6px;
   }
 }
+
+/* Language control and longer English labels */
+#language {
+  border: 1px solid #d8e1ef;
+  border-radius: 8px;
+  color: #344562;
+  padding: 5px 10px;
+  gap: 5px;
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#language:hover {
+  border-color: #acc5ff;
+  color: var(--blue);
+  background: #f5f8ff;
+}
+#language svg {
+  width: 15px;
+  height: 15px;
+}
+.bar,
+.meta,
+nav a {
+  white-space: nowrap;
+}
+:lang(en) .legendrow > span:nth-child(2) {
+  white-space: normal;
+}
+html[lang='en'] .legendrow strong {
+  font-size: 14px;
+}
+html[lang='en'] #chartTooltip {
+  font-size: 12px;
+}
+html[lang='en'] .formgrid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+html[lang='en'] .formgrid label select {
+  padding-inline: 5px;
+  font-size: 13px;
+}
+html[lang='en'] .graphfoot {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+html[lang='en'] .graphfoot button {
+  white-space: normal;
+}
+html[lang='en'] .method b {
+  margin-right: 7px;
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .bar {
+    gap: 20px;
+  }
+  .meta {
+    gap: 10px;
+  }
+  .github {
+    padding-left: 10px;
+  }
+  nav {
+    gap: 18px;
+  }
+  html[lang='en'] nav {
+    gap: 13px;
+  }
+  html[lang='en'] .bar {
+    gap: 15px;
+  }
+  html[lang='en'] .graph h2 {
+    font-size: 16px;
+  }
+  html[lang='en'] .small button {
+    padding-inline: 8px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-wrap: wrap;
+  }
+  html[lang='en'] .graphfoot {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 860px) {
+  #language {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .meta {
+    gap: 8px;
+  }
+  #updated {
+    font-size: 11px;
+  }
+  .github {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 760px) {
+  html[lang='en'] .context {
+    font-size: 12px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  html[lang='en'] .graph h2 {
+    font-size: 15px;
+  }
+  html[lang='en'] .small button {
+    padding-inline: 8px;
+  }
+  html[lang='en'] .legendrow small {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .tip-head {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .formgrid label {
+    font-size: 12px;
+  }
+  html[lang='en'] .recordhead {
+    align-items: flex-start;
+  }
+  html[lang='en'] .context span:last-child {
+    padding-left: 0;
+    margin-left: 0;
+    border: 0;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 500px) {
+  #language {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  #language[lang='en'] span {
+    display: none;
+  }
+  #language[lang='en']::after {
+    content: 'EN';
+  }
+  #updated span {
+    display: none;
+  }
+  .meta {
+    gap: 7px;
+  }
+  html[lang='en'] .intro h1 {
+    font-size: clamp(19px, 5.8vw, 24px);
+  }
+  html[lang='en'] .swipe {
+    display: none;
+  }
+  html[lang='en'] .context svg {
+    display: none;
+  }
+  html[lang='en'] .context {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .legendrow {
+    gap: 7px;
+  }
+  html[lang='en'] .legendrow > span:last-child {
+    display: block;
+  }
+  html[lang='en'] .legendrow > span:last-child small {
+    width: auto;
+    margin-top: 1px;
+  }
+  html[lang='en'] .legendrow > span:last-child strong {
+    font-size: 15px;
+  }
+  html[lang='en'] .filters {
+    gap: 6px;
+  }
+  html[lang='en'] .filters select {
+    font-size: 12px;
+  }
+  html[lang='en'] .graphfoot {
+    font-size: 11px;
+  }
+  html[lang='en'] #chartTooltip.compact {
+    font-size: 11px;
+  }
+}
+@media (max-width: 410px) {
+  #language svg {
+    display: none;
+  }
+  #updated {
+    font-size: 10.5px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html[lang='en'] .small button {
+    flex: 1;
+  }
+  html[lang='en'] nav {
+    gap: 22px;
+  }
+  html[lang='en'] .filters select {
+    padding-inline: 4px;
+  }
+  html[lang='en'] #chartTooltip.compact .tip-list {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 365px) {
+  #updated {
+    font-size: 0;
+  }
+  html[lang='en'] .context {
+    font-size: 11px;
+  }
+  html[lang='en'] .context span:nth-child(3) {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    flex-basis: 100%;
+  }
+}
+
+.month-field {
+  min-width: 0;
+}
+.month-picker {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5px;
+  margin-top: 5px;
+}
+.month-picker select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 5px;
+  font-size: 14px;
+  color: var(--ink);
+}
+@media (max-width: 440px) {
+  .month-picker {
+    gap: 3px;
+  }
+  .month-picker select {
+    font-size: 12px;
+    padding: 2px;
+  }
+}

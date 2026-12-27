@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>标普500 定投实验室 · 定投策略对比</title>
-  <meta name="description" content="以跟踪标普500指数的 SPY 月内最高价为定投买价，回测回撤暂停、回撤加仓、均线偏离、涨少跌多、价值平均和逐年递增，比较收益率、XIRR 和同本金差额。">
+  <meta name="description" data-en="Compare eight SPY dollar-cost averaging strategies using monthly highs, historical dividends, net profit, cumulative return and XIRR." content="以跟踪标普500指数的 SPY 月内最高价为定投买价，回测回撤暂停、回撤加仓、均线偏离、涨少跌多、价值平均和逐年递增，比较收益率、XIRR 和同本金差额。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxM2IyYTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDY4NWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ic2tld1goLTEzKSI+PHJlY3QgeD0iMTQiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI5IiByeD0iMS41IiBvcGFjaXR5PSIuNyIvPjxyZWN0IHg9IjIyIiB5PSIxNSIgd2lkdGg9IjUiIGhlaWdodD0iMTUiIHJ4PSIxLjUiIG9wYWNpdHk9Ii44OCIvPjxyZWN0IHg9IjMwIiB5PSI5IiB3aWR0aD0iNSIgaGVpZ2h0PSIyMSIgcng9IjEuNSIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
   <style>
 :root {
@@ -1202,6 +1202,260 @@ label select {
     padding-inline: 6px;
   }
 }
+
+/* Language control and longer English labels */
+#language {
+  border: 1px solid #d8e1ef;
+  border-radius: 8px;
+  color: #344562;
+  padding: 5px 10px;
+  gap: 5px;
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#language:hover {
+  border-color: #acc5ff;
+  color: var(--blue);
+  background: #f5f8ff;
+}
+#language svg {
+  width: 15px;
+  height: 15px;
+}
+.bar,
+.meta,
+nav a {
+  white-space: nowrap;
+}
+:lang(en) .legendrow > span:nth-child(2) {
+  white-space: normal;
+}
+html[lang='en'] .legendrow strong {
+  font-size: 14px;
+}
+html[lang='en'] #chartTooltip {
+  font-size: 12px;
+}
+html[lang='en'] .formgrid label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+html[lang='en'] .formgrid label select {
+  padding-inline: 5px;
+  font-size: 13px;
+}
+html[lang='en'] .graphfoot {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+html[lang='en'] .graphfoot button {
+  white-space: normal;
+}
+html[lang='en'] .method b {
+  margin-right: 7px;
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .bar {
+    gap: 20px;
+  }
+  .meta {
+    gap: 10px;
+  }
+  .github {
+    padding-left: 10px;
+  }
+  nav {
+    gap: 18px;
+  }
+  html[lang='en'] nav {
+    gap: 13px;
+  }
+  html[lang='en'] .bar {
+    gap: 15px;
+  }
+  html[lang='en'] .graph h2 {
+    font-size: 16px;
+  }
+  html[lang='en'] .small button {
+    padding-inline: 8px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-wrap: wrap;
+  }
+  html[lang='en'] .graphfoot {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 860px) {
+  #language {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .meta {
+    gap: 8px;
+  }
+  #updated {
+    font-size: 11px;
+  }
+  .github {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 760px) {
+  html[lang='en'] .context {
+    font-size: 12px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  html[lang='en'] .graph h2 {
+    font-size: 15px;
+  }
+  html[lang='en'] .small button {
+    padding-inline: 8px;
+  }
+  html[lang='en'] .legendrow small {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .tip-head {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .formgrid label {
+    font-size: 12px;
+  }
+  html[lang='en'] .recordhead {
+    align-items: flex-start;
+  }
+  html[lang='en'] .context span:last-child {
+    padding-left: 0;
+    margin-left: 0;
+    border: 0;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 500px) {
+  #language {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  #language[lang='en'] span {
+    display: none;
+  }
+  #language[lang='en']::after {
+    content: 'EN';
+  }
+  #updated span {
+    display: none;
+  }
+  .meta {
+    gap: 7px;
+  }
+  html[lang='en'] .intro h1 {
+    font-size: clamp(19px, 5.8vw, 24px);
+  }
+  html[lang='en'] .swipe {
+    display: none;
+  }
+  html[lang='en'] .context svg {
+    display: none;
+  }
+  html[lang='en'] .context {
+    font-size: 11.5px;
+  }
+  html[lang='en'] .legendrow {
+    gap: 7px;
+  }
+  html[lang='en'] .legendrow > span:last-child {
+    display: block;
+  }
+  html[lang='en'] .legendrow > span:last-child small {
+    width: auto;
+    margin-top: 1px;
+  }
+  html[lang='en'] .legendrow > span:last-child strong {
+    font-size: 15px;
+  }
+  html[lang='en'] .filters {
+    gap: 6px;
+  }
+  html[lang='en'] .filters select {
+    font-size: 12px;
+  }
+  html[lang='en'] .graphfoot {
+    font-size: 11px;
+  }
+  html[lang='en'] #chartTooltip.compact {
+    font-size: 11px;
+  }
+}
+@media (max-width: 410px) {
+  #language svg {
+    display: none;
+  }
+  #updated {
+    font-size: 10.5px;
+  }
+  html[lang='en'] .graph .heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html[lang='en'] .small button {
+    flex: 1;
+  }
+  html[lang='en'] nav {
+    gap: 22px;
+  }
+  html[lang='en'] .filters select {
+    padding-inline: 4px;
+  }
+  html[lang='en'] #chartTooltip.compact .tip-list {
+    column-gap: 6px;
+  }
+}
+@media (max-width: 365px) {
+  #updated {
+    font-size: 0;
+  }
+  html[lang='en'] .context {
+    font-size: 11px;
+  }
+  html[lang='en'] .context span:nth-child(3) {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    flex-basis: 100%;
+  }
+}
+
+.month-field {
+  min-width: 0;
+}
+.month-picker {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5px;
+  margin-top: 5px;
+}
+.month-picker select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 5px;
+  font-size: 14px;
+  color: var(--ink);
+}
+@media (max-width: 440px) {
+  .month-picker {
+    gap: 3px;
+  }
+  .month-picker select {
+    font-size: 12px;
+    padding: 2px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1216,87 +1470,87 @@ label select {
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
 </svg>
 <header><div class="wrap bar">
-  <a class="brand" href="#compare"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxM2IyYTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDY4NWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ic2tld1goLTEzKSI+PHJlY3QgeD0iMTQiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI5IiByeD0iMS41IiBvcGFjaXR5PSIuNyIvPjxyZWN0IHg9IjIyIiB5PSIxNSIgd2lkdGg9IjUiIGhlaWdodD0iMTUiIHJ4PSIxLjUiIG9wYWNpdHk9Ii44OCIvPjxyZWN0IHg9IjMwIiB5PSI5IiB3aWR0aD0iNSIgaGVpZ2h0PSIyMSIgcng9IjEuNSIvPjwvZz48L3N2Zz4K" width="34" height="34" alt="">标普500 定投实验室</a>
-  <nav aria-label="主导航"><a href="#compare">策略对比</a><a href="#orders">买入明细</a><a href="#method">回测说明</a></nav>
-  <div class="meta"><a href="#method" id="updated">正在读取行情</a><a class="github" aria-label="GitHub 仓库" href="https://github.com/kim010010110110100101101101/SP500" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a></div>
+  <a class="brand" href="#compare"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxM2IyYTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDY4NWYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNnKSIvPjxnIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ic2tld1goLTEzKSI+PHJlY3QgeD0iMTQiIHk9IjIxIiB3aWR0aD0iNSIgaGVpZ2h0PSI5IiByeD0iMS41IiBvcGFjaXR5PSIuNyIvPjxyZWN0IHg9IjIyIiB5PSIxNSIgd2lkdGg9IjUiIGhlaWdodD0iMTUiIHJ4PSIxLjUiIG9wYWNpdHk9Ii44OCIvPjxyZWN0IHg9IjMwIiB5PSI5IiB3aWR0aD0iNSIgaGVpZ2h0PSIyMSIgcng9IjEuNSIvPjwvZz48L3N2Zz4K" width="34" height="34" alt=""><span data-en="S&amp;P 500 DCA Lab">标普500 定投实验室</span></a>
+  <nav aria-label="主导航" data-en-aria="Main navigation"><a href="#compare" data-en="Compare">策略对比</a><a href="#orders" data-en="Trade Log">买入明细</a><a href="#method" data-en="Methodology">回测说明</a></nav>
+  <div class="meta"><a href="#method" id="updated" data-en="Loading prices">正在读取行情</a><button id="language" type="button" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>English</span></button><a class="github" aria-label="GitHub 仓库" data-en-aria="GitHub repository" href="https://github.com/kim010010110110100101101101/SP500" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a></div>
 </div></header>
 <main class="wrap">
   <div id="error" role="alert" hidden></div>
   <div class="intro">
-    <div><h1 id="title">标普500（SPY）定投策略对比</h1><div class="context" id="context"></div></div>
-    <div class="toolbar"><div class="seg" id="periods" role="group" aria-label="回测年限"></div><button id="config" class="primary"><svg><use href="#tune"/></svg>调整参数</button></div>
+    <div><h1 id="title" data-en="S&amp;P 500 (SPY) DCA Strategies">标普500（SPY）定投策略对比</h1><div class="context" id="context"></div></div>
+    <div class="toolbar"><div class="seg" id="periods" role="group" aria-label="回测年限" data-en-aria="Backtest window"></div><button id="config" class="primary"><svg><use href="#tune"/></svg><span data-en="Settings">调整参数</span></button></div>
   </div>
   <section id="compare">
     <div class="grid">
       <div class="panel graph">
         <div class="heading">
-          <h2>资产走势</h2>
-          <div class="seg small" id="metrics" role="group" aria-label="图表指标">
-            <button data-metric="value">总资产</button><button data-metric="profit">净收益</button><button data-metric="roi">收益率</button>
+          <h2 data-en="Portfolio history">资产走势</h2>
+          <div class="seg small" id="metrics" role="group" aria-label="图表指标" data-en-aria="Chart metric">
+            <button data-metric="value" data-en="Value">总资产</button><button data-metric="profit" data-en="Profit">净收益</button><button data-metric="roi" data-en="Return">收益率</button>
           </div>
         </div>
-        <div id="plot" tabindex="0" role="group" aria-describedby="chartTooltip" aria-label="各策略月末走势图，用左右方向键逐月查看，Esc 返回期末"></div>
-        <div class="graphfoot"><button id="principal" aria-pressed="true"><i></i>基准累计投入</button><span id="hint">移动光标查看逐月数据</span></div>
+        <div id="plot" tabindex="0" role="group" aria-describedby="chartTooltip" aria-label="各策略月末走势图，用左右方向键逐月查看，Esc 返回期末" data-en-aria="Month-end values. Use the arrow keys to browse months and Escape to return to the final month."></div>
+        <div class="graphfoot"><button id="principal" aria-pressed="true"><i></i><span data-en="Base contributions">基准累计投入</span></button><span id="hint" data-en="Hover to inspect a month">移动光标查看逐月数据</span></div>
       </div>
       <div class="panel side">
-        <div class="heading"><h2 id="legend-title">期末表现</h2><button id="toggle" class="plain">全部显示</button></div>
+        <div class="heading"><h2 id="legend-title" data-en="Final results">期末表现</h2><button id="toggle" class="plain" data-en="Show all">全部显示</button></div>
         <div id="legend"></div>
       </div>
     </div>
     <div class="insight">
       <svg><use href="#bulb"/></svg><div id="insight"></div>
-      <button class="plain" id="pair">只看这两项 <svg><use href="#arrow"/></svg></button>
+      <button class="plain" id="pair" data-en="Compare pair">只看这两项 <svg><use href="#arrow"/></svg></button>
     </div>
     <div class="panel tablepanel">
-      <div class="heading"><h2>回测结果</h2><span class="swipe">左右滑动查看更多</span><button class="outline" id="export"><svg><use href="#download"/></svg>导出 CSV</button></div>
+      <div class="heading"><h2 data-en="Backtest results">回测结果</h2><span class="swipe" data-en="Swipe for more">左右滑动查看更多</span><button class="outline" id="export"><svg><use href="#download"/></svg><span data-en="Export CSV">导出 CSV</span></button></div>
       <div class="scroll"><table id="summary"><thead></thead><tbody></tbody></table></div>
-      <div class="note"><svg><use href="#info"/></svg><span>同本金差额按各策略的总投入分别计算，对照为等额月高定投。月高仅能事后确定，当月数据会变化。<a href="#method">查看口径</a></span></div>
+      <div class="note"><svg><use href="#info"/></svg><span data-en="The budget gap compares each strategy with its own total spread evenly over monthly highs. A monthly high is only known in hindsight. The current month can change. ">同本金差额按各策略的总投入分别计算，对照为等额月高定投。月高仅能事后确定，当月数据会变化。<a href="#method" data-en="See methodology">查看口径</a></span></div>
     </div>
   </section>
   <section id="orders" hidden>
     <div class="panel tablepanel">
       <div class="heading recordhead">
-        <div class="filters"><select id="strategy" aria-label="选择策略"></select><select id="event" aria-label="交易类型"></select><select id="year" aria-label="年度"></select></div>
-        <button class="outline" id="download-trades"><svg><use href="#download"/></svg>导出 CSV</button>
+        <div class="filters"><select id="strategy" aria-label="选择策略" data-en-aria="Strategy"></select><select id="event" aria-label="交易类型" data-en-aria="Trade type"></select><select id="year" aria-label="年度" data-en-aria="Year"></select></div>
+        <button class="outline" id="download-trades"><svg><use href="#download"/></svg><span data-en="Export CSV">导出 CSV</span></button>
       </div>
       <div id="logtotal"></div>
       <div class="scroll"><table id="trades"><thead></thead><tbody></tbody></table></div>
-      <div class="pager"><button class="outline" id="prev">上一页</button><span id="page"></span><button class="outline" id="next">下一页</button></div>
+      <div class="pager"><button class="outline" id="prev" data-en="Previous">上一页</button><span id="page"></span><button class="outline" id="next" data-en="Next">下一页</button></div>
     </div>
-    <p class="subnote">按交易日倒序排列。暂停和跳过只标记当月最高价所在日，不计为成交。分红不计为外部投入。</p>
+    <p class="subnote" data-en="Newest first. Paused or skipped months show the date of the monthly high without recording a purchase. Dividends do not count as contributions.">按交易日倒序排列。暂停和跳过只标记当月最高价所在日，不计为成交。分红不计为外部投入。</p>
   </section>
   <section id="method" hidden>
     <div class="panel method" id="rules"></div>
   </section>
-  <footer><span>标普500 定投实验室</span><span>历史回测仅供研究，不代表未来表现，不构成投资建议。</span></footer>
+  <footer><span data-en="S&amp;P 500 DCA Lab">标普500 定投实验室</span><span data-en="For research only. Historical results do not predict future returns or constitute investment advice.">历史回测仅供研究，不代表未来表现，不构成投资建议。</span></footer>
 </main>
 <dialog id="settings" aria-labelledby="config-title">
   <form id="options">
-    <div class="heading"><h2 id="config-title">调整回测参数</h2><button type="button" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <div class="heading"><h2 id="config-title" data-en="Backtest settings">调整回测参数</h2><button type="button" id="dismiss" aria-label="关闭" data-en-aria="Close"><svg><use href="#close"/></svg></button></div>
     <div class="formgrid">
-      <label>起始月份<input name="start" type="month" required></label><label>截止月份<input name="end" type="month" required></label>
-      <label>基准月投（美元）<input name="amount" type="number" min="1" max="1000000" step="1" required></label>
-      <label>分红处理<select name="dividend"><option value="yes">除息日收盘再投资</option><option value="no">保留为现金</option></select></label>
-      <h3>回撤暂停</h3>
-      <label>回撤达到（%）<input name="stop" type="number" min="1" max="99" required></label><label>从低点反弹（%）<input name="resume" type="number" min="1" max="100" required></label>
-      <p>按收盘价判断，从下一交易日起暂停或恢复。跳过的月份不补投。</p>
-      <h3>回撤加仓</h3>
-      <label>每档回撤（%）<input name="step" type="number" min="1" max="33" required></label><div id="tiers"></div>
-      <p>相对历史收盘高点分三档追加，每轮每档一次，收复前高后重置。</p>
-      <h3>均线偏离与涨少跌多</h3>
-      <label>均线天数（交易日）<input name="maDays" type="number" min="2" max="500" required></label>
-      <label>偏离阈值（%）<input name="band" type="number" min="1" max="50" required></label>
-      <label>增减幅度（%）<input name="tilt" type="number" min="1" max="100" required></label>
-      <p>均线策略在偏离达到阈值时调额，涨少跌多按上月涨跌调额。两者使用同一增减幅度。</p>
-      <h3>价值平均</h3>
-      <label>目标年增速（%）<input name="targetGrowth" type="number" min="0" max="30" required></label>
-      <label>月投上限（倍）<input name="cap" type="number" min="1" max="10" required></label>
-      <p>按上月末资产补足目标差额，超过目标就跳过，不卖出。</p>
-      <h3>逐年递增</h3>
-      <label>每年提高月投（%）<input name="raise" type="number" min="0" max="20" required></label>
+      <div class="month-field"><label data-en="Start month">起始月份<input name="start" type="month" required></label><div class="month-picker" id="start-picker" hidden><select aria-label="Start month"></select><select aria-label="Start year"></select></div></div><div class="month-field"><label data-en="End month">截止月份<input name="end" type="month" required></label><div class="month-picker" id="end-picker" hidden><select aria-label="End month"></select><select aria-label="End year"></select></div></div>
+      <label data-en="Monthly base (USD)">基准月投（美元）<input name="amount" type="number" min="1" max="1000000" step="1" required></label>
+      <label data-en="Dividends">分红处理<select name="dividend"><option value="yes" data-en="Reinvest">除息日收盘再投资</option><option value="no" data-en="Hold as cash">保留为现金</option></select></label>
+      <h3 data-en="Drawdown pause">回撤暂停</h3>
+      <label data-en="Pause at drawdown (%)">回撤达到（%）<input name="stop" type="number" min="1" max="99" required></label><label data-en="Rebound from low (%)">从低点反弹（%）<input name="resume" type="number" min="1" max="100" required></label>
+      <p data-en="Closing prices determine whether to pause or resume on the next trading day. Missed purchases are never made up.">按收盘价判断，从下一交易日起暂停或恢复。跳过的月份不补投。</p>
+      <h3 data-en="Dip buying">回撤加仓</h3>
+      <label data-en="Drawdown step (%)">每档回撤（%）<input name="step" type="number" min="1" max="33" required></label><div id="tiers"></div>
+      <p data-en="Each of the three levels triggers once per cycle. A close at or above the previous record resets all levels.">相对历史收盘高点分三档追加，每轮每档一次，收复前高后重置。</p>
+      <h3 data-en="Moving average and prior-month return">均线偏离与涨少跌多</h3>
+      <label data-en="SMA window (days)">均线天数（交易日）<input name="maDays" type="number" min="2" max="500" required></label>
+      <label data-en="Deviation threshold (%)">偏离阈值（%）<input name="band" type="number" min="1" max="50" required></label>
+      <label data-en="Adjustment (%)">增减幅度（%）<input name="tilt" type="number" min="1" max="100" required></label>
+      <p data-en="The SMA rule adjusts at the deviation threshold. The contrarian rule uses the prior month’s price direction. Both use the same adjustment size.">均线策略在偏离达到阈值时调额，涨少跌多按上月涨跌调额。两者使用同一增减幅度。</p>
+      <h3 data-en="Value averaging">价值平均</h3>
+      <label data-en="Annual target growth (%)">目标年增速（%）<input name="targetGrowth" type="number" min="0" max="30" required></label>
+      <label data-en="Monthly cap (× base)">月投上限（倍）<input name="cap" type="number" min="1" max="10" required></label>
+      <p data-en="Fill the gap between the target and last month’s balance. Skip the purchase when the target is met. Never sell.">按上月末资产补足目标差额，超过目标就跳过，不卖出。</p>
+      <h3 data-en="Annual step-up">逐年递增</h3>
+      <label data-en="Annual increase (%)">每年提高月投（%）<input name="raise" type="number" min="0" max="20" required></label>
     </div>
     <div id="form-error" role="alert"></div>
-    <div class="submit"><button type="button" class="plain" id="reset">恢复默认</button><button class="primary" type="submit">应用参数</button></div>
+    <div class="submit"><button type="button" class="plain" id="reset" data-en="Reset defaults">恢复默认</button><button class="primary" type="submit" data-en="Apply settings">应用参数</button></div>
   </form>
 </dialog>
 <script>
@@ -9955,24 +10209,37 @@ function signals(rows, i, maDays) {
   return { change, deviation: sma == null ? null : prev[4] / sma - 1 };
 }
 
-function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth) {
+function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth, en) {
   const base = p.amount;
   const dollars = (n) => '$' + n.toFixed(2);
   if (id === 'even') {
-    return [base + bonusPerMonth, '按月平摊加仓预算'];
+    return [base + bonusPerMonth, en ? 'Extra budget spread evenly across all months' : '按月平摊加仓预算'];
   }
   if (id === 'ma' || id === 'change') {
     const ma = id === 'ma';
     const signal = ma ? m.deviation : m.change;
-    if (signal === null) return [base, '历史不足，按基准金额买入'];
+    if (signal === null)
+      return [base, en ? 'Insufficient price history. Invest the base amount.' : '历史不足，按基准金额买入'];
     const direction = ma && Math.abs(signal) + 1e-10 < p.band / 100 ? 0 : Math.sign(signal);
     const multiple = 1 - (direction * p.tilt) / 100;
+    if (en) {
+      const label = ma ? 'Prior close vs. ' + p.maDays + '-day SMA' : 'Previous month’s price change';
+      return [
+        base * multiple,
+        label + ' ' + (signal * 100).toFixed(2) + '%, invest ' + multiple.toFixed(2) + '× the base',
+      ];
+    }
     const label = ma ? '上月末相对 ' + p.maDays + ' 日均线偏离 ' : '上月价格涨跌 ';
     return [base * multiple, label + (signal * 100).toFixed(2) + '%，投入 ' + multiple.toFixed(2) + ' 倍'];
   }
   if (id === 'value') {
     const gap = target - prevValue;
     const amount = Math.max(0, Math.min(gap, base * p.cap));
+    if (en) {
+      const action =
+        gap <= 0 ? 'target met, skip' : gap > base * p.cap ? 'monthly cap reached' : 'fill the gap';
+      return [amount, 'Target ' + dollars(target) + ', prior balance ' + dollars(prevValue) + ', ' + action];
+    }
     const action = gap <= 0 ? '，达标跳过' : gap > base * p.cap ? '，触及投入上限' : '，补足差额';
     return [amount, '目标 ' + dollars(target) + '，上月末 ' + dollars(prevValue) + action];
   }
@@ -9980,13 +10247,16 @@ function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth) {
     const year = Math.floor(index / 12);
     return [
       base * (1 + p.raise / 100) ** year,
-      '第 ' + (year + 1) + ' 年，每满 12 个月调增 ' + p.raise + '%',
+      en
+        ? 'Year ' + (year + 1) + ', raise contributions by ' + p.raise + '% every 12 months'
+        : '第 ' + (year + 1) + ' 年，每满 12 个月调增 ' + p.raise + '%',
     ];
   }
-  return [base, '月内最高价'];
+  return [base, en ? 'Highest price of the month' : '月内最高价'];
 }
 
-function simulate(rows, options = {}) {
+function simulate(rows, options = {}, language = 'zh') {
+  const en = language === 'en';
   const p = { ...defaults, ...options };
   if (
     ![p.amount, p.stop, p.resume, p.step].every((v) => Number.isFinite(v) && v > 0) ||
@@ -10007,14 +10277,14 @@ function simulate(rows, options = {}) {
     p.raise < 0 ||
     p.raise > 20
   )
-    throw Error('请检查回测参数');
+    throw Error(en ? 'Check your backtest settings.' : '请检查回测参数');
   const end = p.end || rows.at(-1)[0].slice(0, 7);
   const first = p.start ? monthIndex(p.start) : p.months ? monthIndex(end) - p.months + 1 : -Infinity;
   const days = annotate(
     rows.filter((r) => r[0].slice(0, 7) <= end),
     p,
   ).filter((d) => monthIndex(d.date) >= first);
-  if (!days.length) throw Error('所选时间内没有交易日');
+  if (!days.length) throw Error(en ? 'No trading days in this window.' : '所选时间内没有交易日');
   const months = [];
   let bonus = 0;
   for (const day of days) {
@@ -10049,6 +10319,7 @@ function simulate(rows, options = {}) {
         points.at(-1)?.value ?? 0,
         target,
         bonus / months.length,
+        en,
       );
       for (const d of m.days) {
         // Purchases made on the ex-date are not entitled to that day's distribution.
@@ -10066,14 +10337,21 @@ function simulate(rows, options = {}) {
               tier * p.amount,
               d.open,
               '加仓',
-              d.signalDate + ' 收盘回撤达 ' + tier * p.step + '%，次日开盘',
+              en
+                ? d.signalDate + ' close reached a ' + tier * p.step + '% drawdown. Buy at the next open.'
+                : d.signalDate + ' 收盘回撤达 ' + tier * p.step + '%，次日开盘',
             );
           }
         }
         if (d === m.high) {
           if (s.id === 'pause' && d.paused) {
             skipped++;
-            order(0, d.high, '暂停', '前一交易日收盘仍在暂停期，本月跳过');
+            order(
+              0,
+              d.high,
+              '暂停',
+              en ? 'Still paused at the prior close. Skip this month.' : '前一交易日收盘仍在暂停期，本月跳过',
+            );
           } else {
             if (!amount) skipped++;
             order(amount, d.high, amount ? '定投' : '跳过', reason);
@@ -10119,6 +10397,12 @@ function simulate(rows, options = {}) {
 // Monthly values are sampled after all trades and distributions on the last available day.
 const tickLabel = (n, rate) => {
   const v = rate ? n * 100 : n;
+  if (!rate && document.documentElement.lang === 'en') {
+    const abs = Math.abs(v);
+    const [factor, suffix] =
+      abs >= 1e9 ? [1e9, 'B'] : abs >= 1e6 ? [1e6, 'M'] : abs >= 1e3 ? [1e3, 'K'] : [1, ''];
+    return (v < 0 ? '−' : '') + '$' + Number((abs / factor).toPrecision(4)) + suffix;
+  }
   const unit = rate ? '%' : Math.abs(v) >= 1e8 ? '亿' : Math.abs(v) >= 1e4 ? '万' : '';
   const q = unit === '亿' ? 1e8 : unit === '万' ? 1e4 : 1;
   return (v < 0 ? '−' : '') + (rate ? '' : '$') + Number((Math.abs(v) / q).toPrecision(4)) + unit;
@@ -10339,9 +10623,133 @@ function drawChart(el, run, metric, selected, showCost, onPoint) {
   mark(n - 1, false);
 }
 
+// Chinese is the default. A direct English link uses ?lang=en.
+const english = {
+  月高定投: 'Monthly high',
+  回撤暂停: 'Drawdown pause',
+  回撤加仓: 'Dip buying',
+  同本金平摊: 'Equal budget',
+  均线偏离: 'SMA deviation',
+  涨少跌多: 'Contrarian',
+  价值平均: 'Value averaging',
+  逐年递增: 'Annual step-up',
+  策略名称: 'Strategy',
+  买入笔数: 'Buys',
+  累计投入: 'Contributions',
+  期末资产: 'Final value',
+  净收益: 'Profit',
+  累计收益率: 'Total return',
+  '年化 XIRR': 'XIRR (annual)',
+  同本金差额: 'Budget gap',
+  总资产: 'Value',
+  收益率: 'Return',
+  基准投入: 'Base amount',
+  基准累计投入: 'Base contributions',
+  较上月: 'Monthly change',
+  恢复全部: 'Show all',
+  只看这两项: 'Compare pair',
+  只看基准: 'Base only',
+  全部显示: 'Show all',
+  期末表现: 'Final results',
+  '已固定 · 再点同月取消': 'Pinned · tap again to clear',
+  点击固定当前月份: 'Click to pin',
+  点按图表查看逐月数据: 'Tap a month',
+  '悬停查看逐月数据，点击固定': 'Hover to inspect, click to pin',
+  每月最高价买入: 'Buy at the monthly high',
+  基准: 'Base',
+  记录: 'Log',
+  明细: 'View',
+  开始日期: 'Start date',
+  截止日期: 'End date',
+  月投美元: 'Monthly base (USD)',
+  '暂停%': 'Pause (%)',
+  '反弹%': 'Rebound (%)',
+  '加仓档距%': 'Drawdown step (%)',
+  均线天数: 'SMA days',
+  '偏离阈值%': 'Deviation (%)',
+  '调额幅度%': 'Adjustment (%)',
+  '目标年增%': 'Target growth (%)',
+  单月上限倍数: 'Monthly cap (× base)',
+  '每年递增%': 'Annual increase (%)',
+  分红再投: 'Reinvest dividends',
+  是: 'Yes',
+  否: 'No',
+  交易日期: 'Trade date',
+  类型: 'Type',
+  '成交价 ($)': 'Price ($)',
+  '投入金额 ($)': 'Contribution ($)',
+  买入份额: 'Shares bought',
+  '累计投入 ($)': 'Total invested ($)',
+  触发条件: 'Reason',
+  全部类型: 'All types',
+  全部年份: 'All years',
+  定投: 'Monthly buy',
+  跳过: 'Skipped',
+  暂停: 'Paused',
+  加仓: 'Extra buy',
+  全部: 'All',
+  当前筛选没有记录: 'No records match these filters.',
+  '起始月份不得晚于截止月份，且需在行情范围内。': 'Choose a valid date range within the available history.',
+  '未能加载回测数据，请刷新网页或打开项目根目录的离线展示页。':
+    'Unable to load price history. Reload the page or open the standalone HTML file in the project folder.',
+};
+
+// Keep controls, event handlers and inline icons intact on a language change.
+function localizePage(en) {
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  for (const el of document.querySelectorAll('[data-en]')) {
+    const meta = el.tagName === 'META';
+    const node = meta
+      ? el
+      : [...el.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    if (!node) continue;
+    const key = meta ? 'content' : 'textContent';
+    el.dataset.zh ??= node[key];
+    node[key] = en ? el.dataset.en : el.dataset.zh;
+  }
+  for (const el of document.querySelectorAll('[data-en-aria]')) {
+    el.dataset.zhAria ??= el.getAttribute('aria-label');
+    el.setAttribute('aria-label', en ? el.dataset.enAria : el.dataset.zhAria);
+  }
+  const button = document.querySelector('#language');
+  button.lang = en ? 'zh-CN' : 'en';
+  button.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
+  button.querySelector('span').textContent = en ? '中文' : 'English';
+}
+
+function rulesInEnglish(run, data, repo, money, fmt, dot) {
+  const { p, results } = run;
+  const heading = (i) => dot(results[i]) + '<b>' + results[i].name + '</b>';
+  const last = data.rows.at(-1);
+  return `<h2>How the strategies work</h2>
+  <p><b>Purchase price</b>Every monthly purchase uses the highest intraday price of that calendar month. This deliberately models unfavorable timing. The high is only known in hindsight and may change while the month is in progress. Extra dip purchases use the next session’s opening price.</p>
+  <p>${heading(0)}Invest ${money(p.amount)} each month. If several days reach the same high, the earliest one is used.</p>
+  <p>${heading(1)}Pause after a ${p.stop}% decline from the current swing high, measured at the close. Resume after a ${p.resume}% rebound from the lowest close during the pause and start tracking a new high. The state at the close before the monthly high determines whether to skip the month. Skipped contributions stay outside the account.</p>
+  <p>${heading(2)}Keep the monthly purchase. When the closing price falls ${[1, 2, 3].map((n) => n * p.step + '%').join(', ')} from its record close, invest an extra ${[1, 2, 3].map((n) => money(n * p.amount)).join(', ')}, respectively, at the next open. Each level triggers once per drawdown. Crossing multiple levels triggers all of them. A close at or above the old high resets the levels. This assumes extra funds are available.</p>
+  <p>${heading(3)}Spread all additional dip purchases evenly across the backtest months and buy at each monthly high. The total budget is known only in hindsight.</p>
+  <p>${heading(4)}Compare the previous month’s closing price to the ${p.maDays}-day simple moving average through that day. Buy ${p.tilt}% more if it is at least ${p.band}% below the average or ${p.tilt}% less if it is at least ${p.band}% above. Otherwise invest the base amount.</p>
+  <p>${heading(5)}Invest ${p.tilt}% more after a down month and ${p.tilt}% less after an up month. Use the base amount after a flat month. Both this rule and the moving average rule use split-adjusted closes without dividends and default to the base amount when history is insufficient.</p>
+  <p>${heading(6)}Start with a target of zero. Each month compound the previous target at the monthly equivalent of ${p.targetGrowth}% per year, then add ${money(p.amount)}. Invest the shortfall relative to the previous month’s ending balance, up to ${money(p.amount * p.cap)}. Skip the purchase if the goal is met. This version never sells. The target is an assumption, not a forecast.</p>
+  <p>${heading(7)}Start at ${money(p.amount)} per month and raise the monthly contribution by ${p.raise}% every 12 months, compounded from the start of the backtest.</p>
+  <h2>Interpreting the results</h2>
+  <p><b>Budget gap</b>For each strategy, spread its total contributions evenly over the months and invest at monthly highs. Subtract that hypothetical final balance from the strategy’s actual final balance. A positive gap means the strategy finished ahead. The Equal budget row specifically matches Dip buying. Cash flow dates still differ, and idle reserves earn no interest.</p>
+  <p><b>Time window</b>The 10-year view covers 120 calendar months including the last available month. Partial months use available trading days in New York time. Earlier prices initialize the signals. Contributions and holdings start at zero.</p>
+  <p><b>Portfolio value</b>Shares multiplied by the closing price plus retained cash, shown at the last available session each month. The simulation uses USD and allows fractional shares. It excludes taxes, exchange rates, trading costs, slippage and cash interest.</p>
+  <p><b>Dividends</b>Only shares held before the ex-date qualify. Distributions are ${p.reinvest ? 'reinvested at the ex-date close' : 'retained as cash on the ex-date'}. The simulation ignores payment delays and adjusts prices for splits. Dividends do not count as external contributions.</p>
+  <p><b>Profit and return</b>Profit equals portfolio value minus contributions. Total return divides profit by actual contributions. The dashed line tracks the base plan’s contributions. Changes in value include new deposits. Changes in return are in percentage points (pp).</p>
+  <p><b>Annual XIRR</b>Each deposit is a negative cash flow and the ending value is a positive one. XIRR solves for the annual rate that gives zero net present value using actual dates and a 365-day year. A dash means there is no valid rate. Short periods can produce misleading annualized figures.</p>
+  <h2>Data and updates</h2>
+  <p>The backtest uses SPY, the State Street SPDR S&amp;P 500 ETF Trust. It tracks the S&amp;P 500. Fund expenses, tracking differences, distributions and trading prices can cause returns to differ from those of the index.</p>
+  <p><a href="https://finance.yahoo.com/quote/SPY/history/" target="_blank" rel="noopener">Yahoo Finance · SPY</a> supplies ${fmt(data.rows.length)} daily observations from ${data.rows[0][0]} through ${last[0]}. The last close was ${money(last[4], 2)}. Prices can be delayed or revised.</p>
+  <p><a href="${repo}/actions" target="_blank" rel="noopener">GitHub Actions</a> runs on the first of each month at 01:37 UTC (09:37 Beijing time) through the previous month’s final session. Manual runs include the latest completed session. If validation fails, the last verified version stays online. <a href="${repo}/blob/main/docs/data/spy.json" target="_blank" rel="noopener">Daily data</a> · <a href="${repo}/blob/main/docs/assets/engine.js" target="_blank" rel="noopener">Backtest code</a> · <a href="${repo}/blob/main/README.en.md" target="_blank" rel="noopener">English documentation</a></p>`;
+}
 
 
 
+
+
+let en = new URLSearchParams(location.search).get('lang') === 'en';
+const t = (key) => (en ? (english[key] ?? key) : key);
 const $ = (s) => document.querySelector(s);
 const icon = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const dot = (s) => `<i class="dot" style="--c:${s.color}"></i>`;
@@ -10353,8 +10761,9 @@ const pct = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + fmt(v * 100, 2) + '
 const tone = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
 const detailMoney = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + money(v, 2));
 const repo = 'https://github.com/kim010010110110100101101101/SP500';
-const titles = { compare: '标普500（SPY）定投策略对比', orders: '买入明细', method: '回测说明' };
-const metrics = { value: '总资产', profit: '净收益', roi: '收益率' };
+const zhTitles = { compare: '标普500（SPY）定投策略对比', orders: '买入明细', method: '回测说明' };
+const enTitles = { compare: 'S&P 500 (SPY) DCA Strategies', orders: 'Trade Log', method: 'Methodology' };
+let metrics;
 const periods = [36, 60, 120, 180, 0];
 const numericFields = [
   'amount',
@@ -10419,6 +10828,7 @@ function saveURL() {
   if (location.protocol === 'file:') return;
   const url = new URL(location.href);
   url.search = '';
+  if (en) url.searchParams.set('lang', 'en');
   for (const [k, v] of Object.entries(params)) if (v != null && defaults[k] !== v) url.searchParams.set(k, v);
   if (metric !== 'value') url.searchParams.set('metric', metric);
   if (selected.size !== 1 || !selected.has('high')) url.searchParams.set('show', [...selected].join(','));
@@ -10433,7 +10843,9 @@ function tooltipHTML(index, compact) {
     const prev = s.points[index - 1]?.[key];
     if (current == null || prev == null) return '—';
     const delta = current - prev;
-    return key === 'roi' ? (delta > 0 ? '+' : '') + fmt(delta * 100, 2) + ' 个百分点' : detailMoney(delta);
+    return key === 'roi'
+      ? (delta > 0 ? '+' : '') + fmt(delta * 100, 2) + (en ? ' pp' : ' 个百分点')
+      : detailMoney(delta);
   };
   if (shown.length === 1) {
     const s = shown[0],
@@ -10441,8 +10853,8 @@ function tooltipHTML(index, compact) {
     const rest = Object.keys(metrics).filter((key) => key !== metric);
     return `<div class="tip-head"><time>${date}</time><span>${dot(s)}${s.name}</span></div>
       <div class="tip-main">${metrics[metric]}<b>${format(metric, point[metric])}</b></div>
-      <div>较上月<span>${change(s, metric)}</span></div>
-      <div class="tip-divider">累计投入<span>${money(point.cost, 2)}</span></div>
+      <div>${t('较上月')}<span>${change(s, metric)}</span></div>
+      <div class="tip-divider">${t('累计投入')}<span>${money(point.cost, 2)}</span></div>
       ${rest.map((key) => `<div>${metrics[key]}<span>${format(key, point[key])}</span></div>`).join('')}`;
   }
   const row = (s, key, title) => {
@@ -10453,9 +10865,9 @@ function tooltipHTML(index, compact) {
       (compact ? '' : `<span class="tip-diff">${change(s, key)}</span>`)
     );
   };
-  return `<div class="tip-list"><time>${date}</time><strong>${metrics[metric]}</strong>${compact ? '' : '<strong>较上月</strong>'}
+  return `<div class="tip-list"><time>${date}</time><strong>${metrics[metric]}</strong>${compact ? '' : `<strong>${t('较上月')}</strong>`}
     ${shown.map((s) => row(s, metric, dot(s) + s.name)).join('')}
-    ${showCost && metric === 'value' ? row(run.results[0], 'cost', compact ? '基准投入' : '基准累计投入') : ''}</div>`;
+    ${showCost && metric === 'value' ? row(run.results[0], 'cost', t(compact ? '基准投入' : '基准累计投入')) : ''}</div>`;
 }
 function chart() {
   if (!run || pageName !== 'compare') return;
@@ -10464,27 +10876,35 @@ function chart() {
   for (const b of document.querySelectorAll('[data-metric]'))
     b.setAttribute('aria-pressed', metric === b.dataset.metric);
   const pair = selected.size === 2 && selected.has('even') && selected.has('extra');
-  $('#pair').innerHTML = (pair ? '恢复全部' : '只看这两项') + icon('arrow');
-  $('#toggle').textContent = selected.size === strategies.length ? '只看基准' : '全部显示';
+  $('#pair').innerHTML = t(pair ? '恢复全部' : '只看这两项') + icon('arrow');
+  $('#toggle').textContent = t(selected.size === strategies.length ? '只看基准' : '全部显示');
   for (const s of run.results) $(`#row-${s.id}`).setAttribute('aria-pressed', selected.has(s.id));
   drawChart($('#plot'), run, metric, selected, showCost, (index, active, pinned, compact) => {
     const point = run.results[0].points[index];
-    $('#legend-title').textContent = active ? point.date : '期末表现';
-    $('#hint').textContent = active
-      ? pinned
-        ? '已固定 · 再点同月取消'
-        : '点击固定当前月份'
-      : matchMedia('(pointer:coarse)').matches
-        ? '点按图表查看逐月数据'
-        : '悬停查看逐月数据，点击固定';
-    $('#principal').innerHTML = '<i></i>基准累计投入' + (active ? ' ' + money(point.cost) : '');
+    $('#legend-title').textContent = active ? point.date : t('期末表现');
+    $('#hint').textContent = t(
+      active
+        ? pinned
+          ? '已固定 · 再点同月取消'
+          : '点击固定当前月份'
+        : matchMedia('(pointer:coarse)').matches
+          ? '点按图表查看逐月数据'
+          : '悬停查看逐月数据，点击固定',
+    );
+    $('#principal').innerHTML = '<i></i>' + t('基准累计投入') + (active ? ' ' + money(point.cost) : '');
     for (const s of run.results) {
       const p = s.points[index];
       const primary = metric === 'roi' ? pct(p.roi) : metric === 'profit' ? signed(p.profit) : money(p.value);
       const secondary = metric === 'roi' ? money(p.value) : pct(p.roi);
       const el = $(`#val-${s.id}`);
-      if (s.id === 'pause') $('#row-pause small').textContent = `共暂停 ${p.skipped} 个月`;
-      if (s.id === 'extra') $('#row-extra small').textContent = `额外加仓 ${p.additions} 笔`;
+      if (s.id === 'pause')
+        $('#row-pause small').textContent = en
+          ? `${p.skipped} month${p.skipped === 1 ? '' : 's'} paused`
+          : `共暂停 ${p.skipped} 个月`;
+      if (s.id === 'extra')
+        $('#row-extra small').textContent = en
+          ? `${p.additions} extra buy${p.additions === 1 ? '' : 's'}`
+          : `额外加仓 ${p.additions} 笔`;
       el.firstElementChild.textContent = primary;
       el.lastElementChild.textContent = secondary;
       el.lastElementChild.className = metric === 'roi' ? '' : tone(p.roi);
@@ -10497,33 +10917,55 @@ function summary() {
   const extra = run.results.find((s) => s.id === 'extra');
   const even = run.results.find((s) => s.id === 'even');
   const p = run.p;
-  const subtitles = {
-    high: '每月最高价买入',
-    pause: '',
-    extra: '',
-    ma: `${p.maDays} 日均线 ±${p.band}%`,
-    change: `按上月涨跌调 ${p.tilt}%`,
-    value: `目标年增 ${p.targetGrowth}% · 上限 ${p.cap} 倍`,
-    growth: `每年调增 ${p.raise}%`,
-    even: `每月 ${money(even.cost / run.months, Number.isInteger(run.bonus / run.months) ? 0 : 2)}`,
-  };
+  const monthly = money(even.cost / run.months, Number.isInteger(run.bonus / run.months) ? 0 : 2);
+  const subtitles = en
+    ? {
+        high: t('每月最高价买入'),
+        pause: '',
+        extra: '',
+        ma: `${p.maDays}-day SMA ±${p.band}%`,
+        change: `Monthly tilt ±${p.tilt}%`,
+        value: `${p.targetGrowth}% target · ${p.cap}× cap`,
+        growth: `+${p.raise}% annually`,
+        even: monthly + '/mo',
+      }
+    : {
+        high: '每月最高价买入',
+        pause: '',
+        extra: '',
+        ma: `${p.maDays} 日均线 ±${p.band}%`,
+        change: `按上月涨跌调 ${p.tilt}%`,
+        value: `目标年增 ${p.targetGrowth}% · 上限 ${p.cap} 倍`,
+        growth: `每年调增 ${p.raise}%`,
+        even: `每月 ${monthly}`,
+      };
   $('#legend').innerHTML = run.results
     .map(
       (
         s,
-      ) => `<button class="legendrow" id="row-${s.id}" data-id="${s.id}" style="--c:${s.color}" aria-label="显示${s.name}曲线">
+      ) => `<button class="legendrow" id="row-${s.id}" data-id="${s.id}" style="--c:${s.color}" aria-label="${en ? `Show ${s.name} on chart` : `显示${s.name}曲线`}">
     <span class="check"></span><span><strong>${s.name}</strong><small>${subtitles[s.id]}</small></span>
     <span id="val-${s.id}"><strong></strong><small></small></span></button>`,
     )
     .join('');
   const diff = extra.value - even.value;
-  const contrast =
-    Math.abs(diff) < 0.005
-      ? '两者收益相同'
-      : `回撤加仓${diff > 0 ? '多赚' : '少赚'} <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)}</b>`;
-  $('#insight').innerHTML = run.bonus
-    ? `<b>同本金对比</b>　回撤加仓额外投入 ${money(run.bonus)}，与把这笔钱平均分到 ${run.months} 个月相比，${contrast}。`
-    : '<b>同本金对比</b>　所选区间没有触发加仓，回撤加仓与月高定投结果相同。';
+  if (en) {
+    const gap =
+      Math.abs(diff) < 0.005
+        ? 'finished level with'
+        : `finished <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)} ${diff > 0 ? 'ahead of' : 'behind'}</b>`;
+    $('#insight').innerHTML = run.bonus
+      ? `<b>Equal budget</b> · Dip buying invested an extra ${money(run.bonus)} and ${gap} the plan that spread this extra cash evenly over ${run.months} months.`
+      : '<b>Equal budget</b> · No extra purchases were triggered, so dip buying matched the monthly high plan.';
+  } else {
+    const contrast =
+      Math.abs(diff) < 0.005
+        ? '两者收益相同'
+        : `回撤加仓${diff > 0 ? '多赚' : '少赚'} <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)}</b>`;
+    $('#insight').innerHTML = run.bonus
+      ? `<b>同本金对比</b>　回撤加仓额外投入 ${money(run.bonus)}，与把这笔钱平均分到 ${run.months} 个月相比，${contrast}。`
+      : '<b>同本金对比</b>　所选区间没有触发加仓，回撤加仓与月高定投结果相同。';
+  }
   drawTable();
 }
 const columns = {
@@ -10547,19 +10989,19 @@ function drawTable() {
     Object.entries(columns)
       .map(([k, v]) =>
         k === 'name'
-          ? `<th>${v}</th>`
-          : `<th aria-sort="${orderBy === k ? (desc ? 'descending' : 'ascending') : 'none'}"><button data-sort="${k}">${v}<i class="sort"></i></button></th>`,
+          ? `<th>${t(v)}</th>`
+          : `<th aria-sort="${orderBy === k ? (desc ? 'descending' : 'ascending') : 'none'}"><button data-sort="${k}">${t(v)}<i class="sort"></i></button></th>`,
       )
       .join('') +
-    '<th>记录</th></tr>';
+    `<th>${t('记录')}</th></tr>`;
   $('#summary tbody').innerHTML = sorted
     .map(
       (s) => `<tr>
-    <td>${dot(s)}${s.name}${s.id === 'high' ? '<span class="badge">基准</span>' : ''}</td>
+    <td>${dot(s)}${s.name}${s.id === 'high' ? `<span class="badge">${t('基准')}</span>` : ''}</td>
     <td>${s.buys}</td><td>${money(s.cost)}</td><td><b>${money(s.value)}</b></td>
     <td class="${tone(s.profit)}">${signed(s.profit)}</td><td class="${tone(s.roi)}">${pct(s.roi)}</td>
     <td class="${tone(s.rate)}"><b>${pct(s.rate)}</b></td>
-    <td class="${tone(s.matched)}">${signed(s.matched)}</td><td><button class="plain" data-log="${s.id}" aria-label="查看${s.name}明细">明细 ${icon('arrow')}</button></td></tr>`,
+    <td class="${tone(s.matched)}">${signed(s.matched)}</td><td><button class="plain" data-log="${s.id}" aria-label="${en ? `View ${s.name} trades` : `查看${s.name}明细`}">${t('明细')} ${icon('arrow')}</button></td></tr>`,
     )
     .join('');
 }
@@ -10576,7 +11018,7 @@ function csv(name, lines) {
 }
 function exportSummary() {
   const p = run.p;
-  csv('回测结果', [
+  csv(en ? 'results' : '回测结果', [
     [
       ...Object.values(columns),
       '开始日期',
@@ -10592,7 +11034,7 @@ function exportSummary() {
       '单月上限倍数',
       '每年递增%',
       '分红再投',
-    ],
+    ].map(t),
     ...sorted.map((s) => [
       s.name,
       s.buys,
@@ -10604,24 +11046,30 @@ function exportSummary() {
       run.start,
       run.end,
       ...numericFields.map((key) => p[key]),
-      p.reinvest ? '是' : '否',
+      t(p.reinvest ? '是' : '否'),
     ]),
   ]);
 }
 const headers = ['交易日期', '类型', '成交价 ($)', '投入金额 ($)', '买入份额', '累计投入 ($)', '触发条件'];
 const current = () => run.results.find((s) => s.id === $('#strategy').value);
 const option = (val, title) => `<option value="${val}">${title}</option>`;
-function filters() {
+function filters(keep = false) {
+  const event = $('#event').value,
+    year = $('#year').value;
   const s = current();
   $('#event').innerHTML =
-    option('', '全部类型') + [...new Set(s.log.map((r) => r.kind))].map((k) => option(k, k)).join('');
+    option('', t('全部类型')) + [...new Set(s.log.map((r) => r.kind))].map((k) => option(k, t(k))).join('');
   $('#year').innerHTML =
-    option('', '全部年份') +
+    option('', t('全部年份')) +
     [...new Set(s.log.map((r) => r.date.slice(0, 4)))]
       .reverse()
-      .map((k) => option(k, k + ' 年'))
+      .map((k) => option(k, en ? k : k + ' 年'))
       .join('');
-  trades();
+  if (keep === true) {
+    $('#event').value = event;
+    $('#year').value = year;
+  }
+  trades(keep === true ? logPage : 1);
 }
 function trades(page = 1) {
   const s = current(),
@@ -10630,26 +11078,33 @@ function trades(page = 1) {
   entries = s.log.filter((o) => (!kind || o.kind === kind) && o.date.startsWith(year)).reverse();
   const pages = Math.max(1, Math.ceil(entries.length / pageSize));
   logPage = Math.min(Math.max(1, page), pages);
-  $('#logtotal').textContent = `共 ${entries.length} 条记录 · 筛选内投入 ${money(
+  const invested = money(
     entries.reduce((acc, o) => acc + o.amount, 0),
     2,
-  )} · 策略期末资产 ${money(s.value, 2)}`;
-  $('#trades thead').innerHTML = '<tr>' + headers.map((h) => '<th>' + h + '</th>').join('') + '</tr>';
+  );
+  $('#logtotal').textContent = en
+    ? `${entries.length} record${entries.length === 1 ? '' : 's'} · Filtered contributions ${invested} · Final portfolio value ${money(s.value, 2)}`
+    : `共 ${entries.length} 条记录 · 筛选内投入 ${invested} · 策略期末资产 ${money(s.value, 2)}`;
+  $('#trades thead').innerHTML = '<tr>' + headers.map((h) => '<th>' + t(h) + '</th>').join('') + '</tr>';
   $('#trades tbody').innerHTML =
     entries
       .slice((logPage - 1) * pageSize, logPage * pageSize)
       .map(
         (o) => `<tr>
-    <td>${o.date}</td><td class="${o.kind === '加仓' ? 'pos' : !o.amount ? 'neg' : ''}">${o.kind}</td>
+    <td>${o.date}</td><td class="${o.kind === '加仓' ? 'pos' : !o.amount ? 'neg' : ''}">${t(o.kind)}</td>
     <td>${o.amount ? fmt(o.price, 3) : '—'}</td><td>${fmt(o.amount, 2)}</td><td>${fmt(o.units, 5)}</td><td>${fmt(o.cost, 2)}</td><td>${o.reason}</td></tr>`,
       )
-      .join('') || '<tr><td colspan="7">当前筛选没有记录</td></tr>';
+      .join('') || `<tr><td colspan="7">${t('当前筛选没有记录')}</td></tr>`;
   $('#page').textContent = `${logPage} / ${pages}`;
   $('#prev').disabled = logPage === 1;
   $('#next').disabled = logPage === pages;
   $('#download-trades').disabled = !entries.length;
 }
 function rules() {
+  if (en) {
+    $('#rules').innerHTML = rulesInEnglish(run, data, repo, money, fmt, dot);
+    return;
+  }
   const p = run.p;
   $('#rules').innerHTML = `<h2>策略如何买入</h2>
     <p><b>统一买价</b>故意用当月最贵的盘中价模拟每月定投，比较在不利买价下改变投入规则的效果。只有回撤加仓的额外订单按触发后的下一交易日开盘价成交。月高事后才能确定，未结束月份的结果会变化。</p>
@@ -10675,6 +11130,7 @@ function rules() {
 }
 
 function route() {
+  const titles = en ? enTitles : zhTitles;
   const key = location.hash.slice(1);
   pageName = Object.hasOwn(titles, key) ? key : 'compare';
   for (const nav of document.querySelectorAll('nav a')) {
@@ -10683,23 +11139,26 @@ function route() {
   }
   for (const panel of document.querySelectorAll('main section')) panel.hidden = panel.id !== pageName;
   $('#title').textContent = titles[pageName];
-  document.title = titles[pageName] + ' · 标普500 定投实验室';
+  document.title = titles[pageName] + ' · ' + $('.brand').textContent;
   chart();
   window.scrollTo(0, 0);
 }
-function calculate() {
-  run = simulate(data.rows, params);
+function calculate(keepFilters = false) {
+  run = simulate(data.rows, params, en ? 'en' : 'zh');
+  for (const s of run.results) s.name = t(s.name);
+
   const p = run.p;
-  $('#context').innerHTML =
-    `<span>${icon('calendar')}${run.start} 至 ${run.end}</span><span>${run.months} 个月</span><span>每月 ${money(p.amount)}</span><span>${p.reinvest ? '分红再投' : '分红留存'}</span>`;
+  $('#context').innerHTML = en
+    ? `<span>${icon('calendar')}${run.start} – ${run.end}</span><span>${run.months} mo</span><span>${money(p.amount)}/mo</span><span>${p.reinvest ? 'Dividends reinvested' : 'Cash dividends'}</span>`
+    : `<span>${icon('calendar')}${run.start} 至 ${run.end}</span><span>${run.months} 个月</span><span>每月 ${money(p.amount)}</span><span>${p.reinvest ? '分红再投' : '分红留存'}</span>`;
   $('#periods').innerHTML = periods
     .map(
       (m) =>
-        `<button data-months="${m}" aria-pressed="${p.months === m}">${m === 0 ? '全部' : m / 12 + '年'}</button>`,
+        `<button data-months="${m}" aria-pressed="${p.months === m}">${m === 0 ? t('全部') : m / 12 + (en ? 'Y' : '年')}</button>`,
     )
     .join('');
   summary();
-  filters();
+  filters(keepFilters);
   rules();
   saveURL();
   route();
@@ -10712,6 +11171,48 @@ function tierText() {
     )
     .join('');
 }
+// Native month inputs follow the operating system locale even on an English page.
+function renderMonthPicker(key) {
+  const input = fields[key],
+    picker = $('#' + key + '-picker');
+  picker.hidden = !en;
+  input.hidden = input.disabled = en;
+  input.parentElement.removeAttribute('for');
+  if (!en) return;
+  const [month, year] = picker.querySelectorAll('select');
+  month.id = key + '-month';
+  input.parentElement.htmlFor = month.id;
+  const firstYear = Number(input.min.slice(0, 4)),
+    lastYear = Number(input.max.slice(0, 4));
+  year.innerHTML = Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
+    option(firstYear + i, firstYear + i),
+  ).join('');
+  year.value = input.value.slice(0, 4);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const sync = () => {
+    input.value = year.value + '-' + month.value;
+  };
+  const updateMonths = () => {
+    const current = input.value.slice(5);
+    month.innerHTML = months
+      .map((name, i) => {
+        const id = String(i + 1).padStart(2, '0'),
+          date = year.value + '-' + id;
+        return date < input.min || date > input.max ? '' : option(id, name);
+      })
+      .join('');
+    month.value =
+      current < month.options[0].value
+        ? month.options[0].value
+        : current > month.options[month.options.length - 1].value
+          ? month.options[month.options.length - 1].value
+          : current;
+    sync();
+  };
+  year.onchange = updateMonths;
+  month.onchange = sync;
+  updateMonths();
+}
 function populate(p) {
   for (const k of ['start', 'end']) {
     fields[k].min = minMonth();
@@ -10719,6 +11220,8 @@ function populate(p) {
   }
   fields.start.value = simulate(data.rows, p).start.slice(0, 7);
   fields.end.value = p.end || maxMonth();
+  renderMonthPicker('start');
+  renderMonthPicker('end');
   for (const k of numericFields) fields[k].value = p[k];
   fields.dividend.value = p.reinvest ? 'yes' : 'no';
   $('#form-error').textContent = '';
@@ -10729,7 +11232,7 @@ function configure(e) {
   const start = fields.start.value,
     end = fields.end.value;
   if (start > end || start < minMonth() || end > maxMonth()) {
-    $('#form-error').textContent = '起始月份不得晚于截止月份，且需在行情范围内。';
+    $('#form-error').textContent = t('起始月份不得晚于截止月份，且需在行情范围内。');
     return;
   }
   const count = monthIndex(end) - monthIndex(start) + 1;
@@ -10803,7 +11306,12 @@ function bind() {
       location.hash = 'orders';
     }
   };
-  $('#strategy').innerHTML = strategies.map((s) => option(s.id, s.name)).join('');
+  $('#language').onclick = () => {
+    en = !en;
+    localizePage(en);
+    languageControls();
+    calculate(true);
+  };
   $('#strategy').onchange = filters;
   $('#event').onchange = $('#year').onchange = () => trades();
   $('#prev').onclick = () => {
@@ -10816,11 +11324,11 @@ function bind() {
   };
   $('#export').onclick = exportSummary;
   $('#download-trades').onclick = () =>
-    csv(current().name + '_买入明细', [
-      headers,
+    csv(current().name + (en ? '_trades' : '_买入明细'), [
+      headers.map(t),
       ...entries.map((o) => [
         o.date,
-        o.kind,
+        t(o.kind),
         o.amount ? o.price : '',
         o.amount.toFixed(6),
         o.units.toFixed(8),
@@ -10839,19 +11347,30 @@ function bind() {
   $('#options').onsubmit = configure;
   new ResizeObserver(() => chart()).observe($('#plot'));
 }
-async function init() {
-  data = window.SPY_DATA || (await fetch('data/spy.json', { cache: 'no-cache' }).then((r) => r.json()));
-  const last = data.rows.at(-1)[0];
-  const stale = monthlyOverdue(last);
-  $('#updated').textContent = (stale ? '行情待更新 · ' : '数据截至 ') + last;
+function languageControls() {
+  metrics = { value: t('总资产'), profit: t('净收益'), roi: t('收益率') };
+  const active = $('#strategy').value;
+  $('#strategy').innerHTML = strategies.map((s) => option(s.id, t(s.name))).join('');
+  if (active) $('#strategy').value = active;
+  const last = data.rows.at(-1)[0],
+    stale = monthlyOverdue(last);
+  const prefix = en ? (stale ? 'Update due · ' : 'As of ') : stale ? '行情待更新 · ' : '数据截至 ';
+  const label = document.createElement('span');
+  label.textContent = prefix;
+  $('#updated').replaceChildren(label, last);
   $('#updated').classList.toggle('stale', stale);
+}
+async function init() {
+  localizePage(en);
+  data = window.SPY_DATA || (await fetch('data/spy.json', { cache: 'no-cache' }).then((r) => r.json()));
+  languageControls();
   params = readParams();
   bind();
   calculate();
 }
 init().catch((err) => {
   $('#error').hidden = false;
-  $('#error').textContent = '未能加载回测数据，请刷新网页或打开项目根目录的离线展示页。';
+  $('#error').textContent = t('未能加载回测数据，请刷新网页或打开项目根目录的离线展示页。');
   console.error(err);
 });
 

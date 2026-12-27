@@ -1,6 +1,12 @@
 // Monthly values are sampled after all trades and distributions on the last available day.
 const tickLabel = (n, rate) => {
   const v = rate ? n * 100 : n;
+  if (!rate && document.documentElement.lang === 'en') {
+    const abs = Math.abs(v);
+    const [factor, suffix] =
+      abs >= 1e9 ? [1e9, 'B'] : abs >= 1e6 ? [1e6, 'M'] : abs >= 1e3 ? [1e3, 'K'] : [1, ''];
+    return (v < 0 ? '−' : '') + '$' + Number((abs / factor).toPrecision(4)) + suffix;
+  }
   const unit = rate ? '%' : Math.abs(v) >= 1e8 ? '亿' : Math.abs(v) >= 1e4 ? '万' : '';
   const q = unit === '亿' ? 1e8 : unit === '万' ? 1e4 : 1;
   return (v < 0 ? '−' : '') + (rate ? '' : '$') + Number((Math.abs(v) / q).toPrecision(4)) + unit;

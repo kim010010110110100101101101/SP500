@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>标普500 定投实验室 · 定投策略对比</title>
-  <meta name="description" content="以跟踪标普500指数的 SPY 月内最高价为定投买价，回测回撤暂停、回撤加仓、均线偏离、涨少跌多、价值平均和逐年递增，比较收益率、XIRR 和同本金差额。">
+  <meta name="description" data-en="Compare eight SPY dollar-cost averaging strategies using monthly highs, historical dividends, net profit, cumulative return and XIRR." content="以跟踪标普500指数的 SPY 月内最高价为定投买价，回测回撤暂停、回撤加仓、均线偏离、涨少跌多、价值平均和逐年递增，比较收益率、XIRR 和同本金差额。">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -20,87 +20,87 @@
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
 </svg>
 <header><div class="wrap bar">
-  <a class="brand" href="#compare"><img src="assets/mark.svg" width="34" height="34" alt="">标普500 定投实验室</a>
-  <nav aria-label="主导航"><a href="#compare">策略对比</a><a href="#orders">买入明细</a><a href="#method">回测说明</a></nav>
-  <div class="meta"><a href="#method" id="updated">正在读取行情</a><a class="github" aria-label="GitHub 仓库" href="https://github.com/kim010010110110100101101101/SP500" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a></div>
+  <a class="brand" href="#compare"><img src="assets/mark.svg" width="34" height="34" alt=""><span data-en="S&amp;P 500 DCA Lab">标普500 定投实验室</span></a>
+  <nav aria-label="主导航" data-en-aria="Main navigation"><a href="#compare" data-en="Compare">策略对比</a><a href="#orders" data-en="Trade Log">买入明细</a><a href="#method" data-en="Methodology">回测说明</a></nav>
+  <div class="meta"><a href="#method" id="updated" data-en="Loading prices">正在读取行情</a><button id="language" type="button" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>English</span></button><a class="github" aria-label="GitHub 仓库" data-en-aria="GitHub repository" href="https://github.com/kim010010110110100101101101/SP500" target="_blank" rel="noopener"><svg><use href="#github"/></svg><span>GitHub</span></a></div>
 </div></header>
 <main class="wrap">
   <div id="error" role="alert" hidden></div>
   <div class="intro">
-    <div><h1 id="title">标普500（SPY）定投策略对比</h1><div class="context" id="context"></div></div>
-    <div class="toolbar"><div class="seg" id="periods" role="group" aria-label="回测年限"></div><button id="config" class="primary"><svg><use href="#tune"/></svg>调整参数</button></div>
+    <div><h1 id="title" data-en="S&amp;P 500 (SPY) DCA Strategies">标普500（SPY）定投策略对比</h1><div class="context" id="context"></div></div>
+    <div class="toolbar"><div class="seg" id="periods" role="group" aria-label="回测年限" data-en-aria="Backtest window"></div><button id="config" class="primary"><svg><use href="#tune"/></svg><span data-en="Settings">调整参数</span></button></div>
   </div>
   <section id="compare">
     <div class="grid">
       <div class="panel graph">
         <div class="heading">
-          <h2>资产走势</h2>
-          <div class="seg small" id="metrics" role="group" aria-label="图表指标">
-            <button data-metric="value">总资产</button><button data-metric="profit">净收益</button><button data-metric="roi">收益率</button>
+          <h2 data-en="Portfolio history">资产走势</h2>
+          <div class="seg small" id="metrics" role="group" aria-label="图表指标" data-en-aria="Chart metric">
+            <button data-metric="value" data-en="Value">总资产</button><button data-metric="profit" data-en="Profit">净收益</button><button data-metric="roi" data-en="Return">收益率</button>
           </div>
         </div>
-        <div id="plot" tabindex="0" role="group" aria-describedby="chartTooltip" aria-label="各策略月末走势图，用左右方向键逐月查看，Esc 返回期末"></div>
-        <div class="graphfoot"><button id="principal" aria-pressed="true"><i></i>基准累计投入</button><span id="hint">移动光标查看逐月数据</span></div>
+        <div id="plot" tabindex="0" role="group" aria-describedby="chartTooltip" aria-label="各策略月末走势图，用左右方向键逐月查看，Esc 返回期末" data-en-aria="Month-end values. Use the arrow keys to browse months and Escape to return to the final month."></div>
+        <div class="graphfoot"><button id="principal" aria-pressed="true"><i></i><span data-en="Base contributions">基准累计投入</span></button><span id="hint" data-en="Hover to inspect a month">移动光标查看逐月数据</span></div>
       </div>
       <div class="panel side">
-        <div class="heading"><h2 id="legend-title">期末表现</h2><button id="toggle" class="plain">全部显示</button></div>
+        <div class="heading"><h2 id="legend-title" data-en="Final results">期末表现</h2><button id="toggle" class="plain" data-en="Show all">全部显示</button></div>
         <div id="legend"></div>
       </div>
     </div>
     <div class="insight">
       <svg><use href="#bulb"/></svg><div id="insight"></div>
-      <button class="plain" id="pair">只看这两项 <svg><use href="#arrow"/></svg></button>
+      <button class="plain" id="pair" data-en="Compare pair">只看这两项 <svg><use href="#arrow"/></svg></button>
     </div>
     <div class="panel tablepanel">
-      <div class="heading"><h2>回测结果</h2><span class="swipe">左右滑动查看更多</span><button class="outline" id="export"><svg><use href="#download"/></svg>导出 CSV</button></div>
+      <div class="heading"><h2 data-en="Backtest results">回测结果</h2><span class="swipe" data-en="Swipe for more">左右滑动查看更多</span><button class="outline" id="export"><svg><use href="#download"/></svg><span data-en="Export CSV">导出 CSV</span></button></div>
       <div class="scroll"><table id="summary"><thead></thead><tbody></tbody></table></div>
-      <div class="note"><svg><use href="#info"/></svg><span>同本金差额按各策略的总投入分别计算，对照为等额月高定投。月高仅能事后确定，当月数据会变化。<a href="#method">查看口径</a></span></div>
+      <div class="note"><svg><use href="#info"/></svg><span data-en="The budget gap compares each strategy with its own total spread evenly over monthly highs. A monthly high is only known in hindsight. The current month can change. ">同本金差额按各策略的总投入分别计算，对照为等额月高定投。月高仅能事后确定，当月数据会变化。<a href="#method" data-en="See methodology">查看口径</a></span></div>
     </div>
   </section>
   <section id="orders" hidden>
     <div class="panel tablepanel">
       <div class="heading recordhead">
-        <div class="filters"><select id="strategy" aria-label="选择策略"></select><select id="event" aria-label="交易类型"></select><select id="year" aria-label="年度"></select></div>
-        <button class="outline" id="download-trades"><svg><use href="#download"/></svg>导出 CSV</button>
+        <div class="filters"><select id="strategy" aria-label="选择策略" data-en-aria="Strategy"></select><select id="event" aria-label="交易类型" data-en-aria="Trade type"></select><select id="year" aria-label="年度" data-en-aria="Year"></select></div>
+        <button class="outline" id="download-trades"><svg><use href="#download"/></svg><span data-en="Export CSV">导出 CSV</span></button>
       </div>
       <div id="logtotal"></div>
       <div class="scroll"><table id="trades"><thead></thead><tbody></tbody></table></div>
-      <div class="pager"><button class="outline" id="prev">上一页</button><span id="page"></span><button class="outline" id="next">下一页</button></div>
+      <div class="pager"><button class="outline" id="prev" data-en="Previous">上一页</button><span id="page"></span><button class="outline" id="next" data-en="Next">下一页</button></div>
     </div>
-    <p class="subnote">按交易日倒序排列。暂停和跳过只标记当月最高价所在日，不计为成交。分红不计为外部投入。</p>
+    <p class="subnote" data-en="Newest first. Paused or skipped months show the date of the monthly high without recording a purchase. Dividends do not count as contributions.">按交易日倒序排列。暂停和跳过只标记当月最高价所在日，不计为成交。分红不计为外部投入。</p>
   </section>
   <section id="method" hidden>
     <div class="panel method" id="rules"></div>
   </section>
-  <footer><span>标普500 定投实验室</span><span>历史回测仅供研究，不代表未来表现，不构成投资建议。</span></footer>
+  <footer><span data-en="S&amp;P 500 DCA Lab">标普500 定投实验室</span><span data-en="For research only. Historical results do not predict future returns or constitute investment advice.">历史回测仅供研究，不代表未来表现，不构成投资建议。</span></footer>
 </main>
 <dialog id="settings" aria-labelledby="config-title">
   <form id="options">
-    <div class="heading"><h2 id="config-title">调整回测参数</h2><button type="button" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <div class="heading"><h2 id="config-title" data-en="Backtest settings">调整回测参数</h2><button type="button" id="dismiss" aria-label="关闭" data-en-aria="Close"><svg><use href="#close"/></svg></button></div>
     <div class="formgrid">
-      <label>起始月份<input name="start" type="month" required></label><label>截止月份<input name="end" type="month" required></label>
-      <label>基准月投（美元）<input name="amount" type="number" min="1" max="1000000" step="1" required></label>
-      <label>分红处理<select name="dividend"><option value="yes">除息日收盘再投资</option><option value="no">保留为现金</option></select></label>
-      <h3>回撤暂停</h3>
-      <label>回撤达到（%）<input name="stop" type="number" min="1" max="99" required></label><label>从低点反弹（%）<input name="resume" type="number" min="1" max="100" required></label>
-      <p>按收盘价判断，从下一交易日起暂停或恢复。跳过的月份不补投。</p>
-      <h3>回撤加仓</h3>
-      <label>每档回撤（%）<input name="step" type="number" min="1" max="33" required></label><div id="tiers"></div>
-      <p>相对历史收盘高点分三档追加，每轮每档一次，收复前高后重置。</p>
-      <h3>均线偏离与涨少跌多</h3>
-      <label>均线天数（交易日）<input name="maDays" type="number" min="2" max="500" required></label>
-      <label>偏离阈值（%）<input name="band" type="number" min="1" max="50" required></label>
-      <label>增减幅度（%）<input name="tilt" type="number" min="1" max="100" required></label>
-      <p>均线策略在偏离达到阈值时调额，涨少跌多按上月涨跌调额。两者使用同一增减幅度。</p>
-      <h3>价值平均</h3>
-      <label>目标年增速（%）<input name="targetGrowth" type="number" min="0" max="30" required></label>
-      <label>月投上限（倍）<input name="cap" type="number" min="1" max="10" required></label>
-      <p>按上月末资产补足目标差额，超过目标就跳过，不卖出。</p>
-      <h3>逐年递增</h3>
-      <label>每年提高月投（%）<input name="raise" type="number" min="0" max="20" required></label>
+      <div class="month-field"><label data-en="Start month">起始月份<input name="start" type="month" required></label><div class="month-picker" id="start-picker" hidden><select aria-label="Start month"></select><select aria-label="Start year"></select></div></div><div class="month-field"><label data-en="End month">截止月份<input name="end" type="month" required></label><div class="month-picker" id="end-picker" hidden><select aria-label="End month"></select><select aria-label="End year"></select></div></div>
+      <label data-en="Monthly base (USD)">基准月投（美元）<input name="amount" type="number" min="1" max="1000000" step="1" required></label>
+      <label data-en="Dividends">分红处理<select name="dividend"><option value="yes" data-en="Reinvest">除息日收盘再投资</option><option value="no" data-en="Hold as cash">保留为现金</option></select></label>
+      <h3 data-en="Drawdown pause">回撤暂停</h3>
+      <label data-en="Pause at drawdown (%)">回撤达到（%）<input name="stop" type="number" min="1" max="99" required></label><label data-en="Rebound from low (%)">从低点反弹（%）<input name="resume" type="number" min="1" max="100" required></label>
+      <p data-en="Closing prices determine whether to pause or resume on the next trading day. Missed purchases are never made up.">按收盘价判断，从下一交易日起暂停或恢复。跳过的月份不补投。</p>
+      <h3 data-en="Dip buying">回撤加仓</h3>
+      <label data-en="Drawdown step (%)">每档回撤（%）<input name="step" type="number" min="1" max="33" required></label><div id="tiers"></div>
+      <p data-en="Each of the three levels triggers once per cycle. A close at or above the previous record resets all levels.">相对历史收盘高点分三档追加，每轮每档一次，收复前高后重置。</p>
+      <h3 data-en="Moving average and prior-month return">均线偏离与涨少跌多</h3>
+      <label data-en="SMA window (days)">均线天数（交易日）<input name="maDays" type="number" min="2" max="500" required></label>
+      <label data-en="Deviation threshold (%)">偏离阈值（%）<input name="band" type="number" min="1" max="50" required></label>
+      <label data-en="Adjustment (%)">增减幅度（%）<input name="tilt" type="number" min="1" max="100" required></label>
+      <p data-en="The SMA rule adjusts at the deviation threshold. The contrarian rule uses the prior month’s price direction. Both use the same adjustment size.">均线策略在偏离达到阈值时调额，涨少跌多按上月涨跌调额。两者使用同一增减幅度。</p>
+      <h3 data-en="Value averaging">价值平均</h3>
+      <label data-en="Annual target growth (%)">目标年增速（%）<input name="targetGrowth" type="number" min="0" max="30" required></label>
+      <label data-en="Monthly cap (× base)">月投上限（倍）<input name="cap" type="number" min="1" max="10" required></label>
+      <p data-en="Fill the gap between the target and last month’s balance. Skip the purchase when the target is met. Never sell.">按上月末资产补足目标差额，超过目标就跳过，不卖出。</p>
+      <h3 data-en="Annual step-up">逐年递增</h3>
+      <label data-en="Annual increase (%)">每年提高月投（%）<input name="raise" type="number" min="0" max="20" required></label>
     </div>
     <div id="form-error" role="alert"></div>
-    <div class="submit"><button type="button" class="plain" id="reset">恢复默认</button><button class="primary" type="submit">应用参数</button></div>
+    <div class="submit"><button type="button" class="plain" id="reset" data-en="Reset defaults">恢复默认</button><button class="primary" type="submit" data-en="Apply settings">应用参数</button></div>
   </form>
 </dialog>
 <script type="module" src="assets/app.js"></script>

@@ -1,5 +1,9 @@
 # 标普500 定投实验室
 
+**简体中文** · [English documentation](README.en.md) · [English site](https://kim010010110110100101101101.github.io/SP500/?lang=en)
+
+默认使用简体中文。点击页顶的 **English**（小屏幕显示 **EN**）即可切换，点击 **中文** 返回。英文链接可直接分享，离线版也能切换语言。
+
 [在线对比](https://kim010010110110100101101101.github.io/SP500/) · [买入明细](https://kim010010110110100101101101.github.io/SP500/#orders) · [回测说明](https://kim010010110110100101101101.github.io/SP500/#method) · [数据更新记录](https://github.com/kim010010110110100101101101/SP500/actions/workflows/pages.yml)
 
 使用跟踪标普 500 指数的 **SPY（State Street SPDR S&P 500 ETF Trust）** 进行回测。日线、分红与持仓均按这只基金计算。受基金费用、跟踪误差和分红影响，实际收益可能与标普 500 指数涨跌幅不同。

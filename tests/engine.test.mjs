@@ -236,3 +236,18 @@ test('truncating the input at a historical cutoff leaves results unchanged', () 
     ),
   );
 });
+
+test('English trade reasons preserve every date, amount, holding and return', () => {
+  const stripReasons = (run) =>
+    run.results.map((s) => ({ ...s, log: s.log.map(({ reason, ...trade }) => trade) }));
+  for (const params of [{}, { months: 0, tilt: 100, reinvest: false }]) {
+    const cn = simulate(data.rows, params);
+    const en = simulate(data.rows, params, 'en');
+    assert.deepEqual(stripReasons(en), stripReasons(cn));
+    for (const s of en.results)
+      for (const o of s.log) {
+        assert.ok(o.reason.length > 0);
+        assert.doesNotMatch(o.reason, /[\u3400-\u9fff]/);
+      }
+  }
+});

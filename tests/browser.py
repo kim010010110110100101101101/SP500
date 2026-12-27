@@ -50,6 +50,79 @@ def verify_tooltip(page, width):
     page.click('[data-metric=value]')
 
 
+
+def verify_language(page):
+    import re
+    from urllib.parse import parse_qs, urlparse
+
+    def no_chinese(text):
+        assert not re.search(r'[\u3400-\u9fff]', text), text[:240]
+
+    assert page.get_attribute('html', 'lang') == 'zh-CN'
+    page.click('[data-months="60"]')
+    page.click('#row-extra')
+    page.click('[data-metric=profit]')
+    balance = page.inner_text('#val-high')
+    page.click('#language')
+    assert page.get_attribute('html','lang') == 'en'
+    assert '60 mo' in page.inner_text('#context')
+    assert page.inner_text('#val-high') == balance
+    assert page.locator('#legend [aria-pressed=true]').count() == 2
+    assert page.get_attribute('[data-metric=profit]', 'aria-pressed') == 'true'
+    if URL.startswith('http'):
+        assert parse_qs(urlparse(page.url).query)['lang'] == ['en']
+        page.reload(timeout=35000)
+        page.wait_for_selector('#plot svg')
+        assert page.get_attribute('html','lang') == 'en'
+        assert page.inner_text('#val-high') == balance
+    page.focus('#plot')
+    page.keyboard.press('ArrowLeft')
+    assert 'Dip buying' in page.inner_text('#chartTooltip')
+    no_chinese(page.inner_text('main'))
+    no_chinese(page.inner_text('nav'))
+    page.keyboard.press('Escape')
+    page.click('#config')
+    no_chinese(page.inner_text('#settings'))
+    page.select_option('#start-picker select[aria-label="Start year"]','2020')
+    page.select_option('#start-month','01')
+    page.select_option('#end-picker select[aria-label="End year"]','2022')
+    page.select_option('#end-month','06')
+    page.fill('[name=amount]','1500')
+    page.select_option('[name=dividend]', 'no')
+    page.click('[type=submit]')
+    assert '30 mo' in page.inner_text('#context')
+    assert 'Cash dividends' in page.inner_text('#context')
+    assert '$45,000' in page.inner_text('#summary')
+    with page.expect_download() as dl:
+        page.click('#export')
+    csv = dl.value.path().read_text(encoding='utf-8-sig')
+    no_chinese(csv)
+    assert 'Annual step-up' in csv and 'XIRR' in csv and 'Total return' in csv
+    page.click('nav a[href="#method"]')
+    page.wait_for_selector('#rules h2')
+    no_chinese(page.inner_text('main'))
+    assert '365-day' in page.inner_text('#rules') and 'cash' in page.inner_text('#rules')
+    page.click('nav a[href="#orders"]')
+    page.wait_for_selector('#trades tbody')
+    for strategy in ['high','pause','ma','change','even','value','growth','extra']:
+        page.select_option('#strategy',strategy)
+        no_chinese(page.inner_text('#orders'))
+    page.select_option('#event',label='Extra buy')
+    with page.expect_download() as dl:
+        page.click('#download-trades')
+    log = dl.value.path().read_text(encoding='utf-8-sig')
+    no_chinese(log)
+    assert 'next open' in log
+    page.click('#language')
+    assert page.input_value('#strategy') == 'extra' and page.input_value('#event') == '加仓'
+    assert '次日开盘' in page.inner_text('#trades')
+    assert '30 个月' in page.inner_text('#context')
+    assert 'lang=en' not in page.url
+    page.goto(URL,timeout=35000)
+    page.wait_for_selector('#plot svg')
+    assert page.get_attribute('html','lang') == 'zh-CN'
+
+
 def exercise(page, width):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -68,6 +141,7 @@ def exercise(page, width):
     assert '120 个月' in page.inner_text('#context')
     assert page.evaluate('document.documentElement.scrollWidth') <= width
     print(width, page.inner_text('#updated'), page.inner_text('#val-high').replace('\n',' '))
+    verify_language(page)
     verify_tooltip(page,width)
     page.click('#pair')
     if URL.startswith('http'):

@@ -116,24 +116,37 @@ function signals(rows, i, maDays) {
   return { change, deviation: sma == null ? null : prev[4] / sma - 1 };
 }
 
-function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth) {
+function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth, en) {
   const base = p.amount;
   const dollars = (n) => '$' + n.toFixed(2);
   if (id === 'even') {
-    return [base + bonusPerMonth, '按月平摊加仓预算'];
+    return [base + bonusPerMonth, en ? 'Extra budget spread evenly across all months' : '按月平摊加仓预算'];
   }
   if (id === 'ma' || id === 'change') {
     const ma = id === 'ma';
     const signal = ma ? m.deviation : m.change;
-    if (signal === null) return [base, '历史不足，按基准金额买入'];
+    if (signal === null)
+      return [base, en ? 'Insufficient price history. Invest the base amount.' : '历史不足，按基准金额买入'];
     const direction = ma && Math.abs(signal) + 1e-10 < p.band / 100 ? 0 : Math.sign(signal);
     const multiple = 1 - (direction * p.tilt) / 100;
+    if (en) {
+      const label = ma ? 'Prior close vs. ' + p.maDays + '-day SMA' : 'Previous month’s price change';
+      return [
+        base * multiple,
+        label + ' ' + (signal * 100).toFixed(2) + '%, invest ' + multiple.toFixed(2) + '× the base',
+      ];
+    }
     const label = ma ? '上月末相对 ' + p.maDays + ' 日均线偏离 ' : '上月价格涨跌 ';
     return [base * multiple, label + (signal * 100).toFixed(2) + '%，投入 ' + multiple.toFixed(2) + ' 倍'];
   }
   if (id === 'value') {
     const gap = target - prevValue;
     const amount = Math.max(0, Math.min(gap, base * p.cap));
+    if (en) {
+      const action =
+        gap <= 0 ? 'target met, skip' : gap > base * p.cap ? 'monthly cap reached' : 'fill the gap';
+      return [amount, 'Target ' + dollars(target) + ', prior balance ' + dollars(prevValue) + ', ' + action];
+    }
     const action = gap <= 0 ? '，达标跳过' : gap > base * p.cap ? '，触及投入上限' : '，补足差额';
     return [amount, '目标 ' + dollars(target) + '，上月末 ' + dollars(prevValue) + action];
   }
@@ -141,13 +154,16 @@ function monthlyTicket(id, p, m, index, prevValue, target, bonusPerMonth) {
     const year = Math.floor(index / 12);
     return [
       base * (1 + p.raise / 100) ** year,
-      '第 ' + (year + 1) + ' 年，每满 12 个月调增 ' + p.raise + '%',
+      en
+        ? 'Year ' + (year + 1) + ', raise contributions by ' + p.raise + '% every 12 months'
+        : '第 ' + (year + 1) + ' 年，每满 12 个月调增 ' + p.raise + '%',
     ];
   }
-  return [base, '月内最高价'];
+  return [base, en ? 'Highest price of the month' : '月内最高价'];
 }
 
-export function simulate(rows, options = {}) {
+export function simulate(rows, options = {}, language = 'zh') {
+  const en = language === 'en';
   const p = { ...defaults, ...options };
   if (
     ![p.amount, p.stop, p.resume, p.step].every((v) => Number.isFinite(v) && v > 0) ||
@@ -168,14 +184,14 @@ export function simulate(rows, options = {}) {
     p.raise < 0 ||
     p.raise > 20
   )
-    throw Error('请检查回测参数');
+    throw Error(en ? 'Check your backtest settings.' : '请检查回测参数');
   const end = p.end || rows.at(-1)[0].slice(0, 7);
   const first = p.start ? monthIndex(p.start) : p.months ? monthIndex(end) - p.months + 1 : -Infinity;
   const days = annotate(
     rows.filter((r) => r[0].slice(0, 7) <= end),
     p,
   ).filter((d) => monthIndex(d.date) >= first);
-  if (!days.length) throw Error('所选时间内没有交易日');
+  if (!days.length) throw Error(en ? 'No trading days in this window.' : '所选时间内没有交易日');
   const months = [];
   let bonus = 0;
   for (const day of days) {
@@ -210,6 +226,7 @@ export function simulate(rows, options = {}) {
         points.at(-1)?.value ?? 0,
         target,
         bonus / months.length,
+        en,
       );
       for (const d of m.days) {
         // Purchases made on the ex-date are not entitled to that day's distribution.
@@ -227,14 +244,21 @@ export function simulate(rows, options = {}) {
               tier * p.amount,
               d.open,
               '加仓',
-              d.signalDate + ' 收盘回撤达 ' + tier * p.step + '%，次日开盘',
+              en
+                ? d.signalDate + ' close reached a ' + tier * p.step + '% drawdown. Buy at the next open.'
+                : d.signalDate + ' 收盘回撤达 ' + tier * p.step + '%，次日开盘',
             );
           }
         }
         if (d === m.high) {
           if (s.id === 'pause' && d.paused) {
             skipped++;
-            order(0, d.high, '暂停', '前一交易日收盘仍在暂停期，本月跳过');
+            order(
+              0,
+              d.high,
+              '暂停',
+              en ? 'Still paused at the prior close. Skip this month.' : '前一交易日收盘仍在暂停期，本月跳过',
+            );
           } else {
             if (!amount) skipped++;
             order(amount, d.high, amount ? '定投' : '跳过', reason);

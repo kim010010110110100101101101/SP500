@@ -1,6 +1,9 @@
 import { simulate, defaults, strategies, monthIndex, monthlyOverdue } from './engine.js';
 import { drawChart } from './chart.js';
+import { english, localizePage, rulesInEnglish } from './locale.js';
 
+let en = new URLSearchParams(location.search).get('lang') === 'en';
+const t = (key) => (en ? (english[key] ?? key) : key);
 const $ = (s) => document.querySelector(s);
 const icon = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
 const dot = (s) => `<i class="dot" style="--c:${s.color}"></i>`;
@@ -12,8 +15,9 @@ const pct = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + fmt(v * 100, 2) + '
 const tone = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
 const detailMoney = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + money(v, 2));
 const repo = 'https://github.com/kim010010110110100101101101/SP500';
-const titles = { compare: '标普500（SPY）定投策略对比', orders: '买入明细', method: '回测说明' };
-const metrics = { value: '总资产', profit: '净收益', roi: '收益率' };
+const zhTitles = { compare: '标普500（SPY）定投策略对比', orders: '买入明细', method: '回测说明' };
+const enTitles = { compare: 'S&P 500 (SPY) DCA Strategies', orders: 'Trade Log', method: 'Methodology' };
+let metrics;
 const periods = [36, 60, 120, 180, 0];
 const numericFields = [
   'amount',
@@ -78,6 +82,7 @@ function saveURL() {
   if (location.protocol === 'file:') return;
   const url = new URL(location.href);
   url.search = '';
+  if (en) url.searchParams.set('lang', 'en');
   for (const [k, v] of Object.entries(params)) if (v != null && defaults[k] !== v) url.searchParams.set(k, v);
   if (metric !== 'value') url.searchParams.set('metric', metric);
   if (selected.size !== 1 || !selected.has('high')) url.searchParams.set('show', [...selected].join(','));
@@ -92,7 +97,9 @@ function tooltipHTML(index, compact) {
     const prev = s.points[index - 1]?.[key];
     if (current == null || prev == null) return '—';
     const delta = current - prev;
-    return key === 'roi' ? (delta > 0 ? '+' : '') + fmt(delta * 100, 2) + ' 个百分点' : detailMoney(delta);
+    return key === 'roi'
+      ? (delta > 0 ? '+' : '') + fmt(delta * 100, 2) + (en ? ' pp' : ' 个百分点')
+      : detailMoney(delta);
   };
   if (shown.length === 1) {
     const s = shown[0],
@@ -100,8 +107,8 @@ function tooltipHTML(index, compact) {
     const rest = Object.keys(metrics).filter((key) => key !== metric);
     return `<div class="tip-head"><time>${date}</time><span>${dot(s)}${s.name}</span></div>
       <div class="tip-main">${metrics[metric]}<b>${format(metric, point[metric])}</b></div>
-      <div>较上月<span>${change(s, metric)}</span></div>
-      <div class="tip-divider">累计投入<span>${money(point.cost, 2)}</span></div>
+      <div>${t('较上月')}<span>${change(s, metric)}</span></div>
+      <div class="tip-divider">${t('累计投入')}<span>${money(point.cost, 2)}</span></div>
       ${rest.map((key) => `<div>${metrics[key]}<span>${format(key, point[key])}</span></div>`).join('')}`;
   }
   const row = (s, key, title) => {
@@ -112,9 +119,9 @@ function tooltipHTML(index, compact) {
       (compact ? '' : `<span class="tip-diff">${change(s, key)}</span>`)
     );
   };
-  return `<div class="tip-list"><time>${date}</time><strong>${metrics[metric]}</strong>${compact ? '' : '<strong>较上月</strong>'}
+  return `<div class="tip-list"><time>${date}</time><strong>${metrics[metric]}</strong>${compact ? '' : `<strong>${t('较上月')}</strong>`}
     ${shown.map((s) => row(s, metric, dot(s) + s.name)).join('')}
-    ${showCost && metric === 'value' ? row(run.results[0], 'cost', compact ? '基准投入' : '基准累计投入') : ''}</div>`;
+    ${showCost && metric === 'value' ? row(run.results[0], 'cost', t(compact ? '基准投入' : '基准累计投入')) : ''}</div>`;
 }
 function chart() {
   if (!run || pageName !== 'compare') return;
@@ -123,27 +130,35 @@ function chart() {
   for (const b of document.querySelectorAll('[data-metric]'))
     b.setAttribute('aria-pressed', metric === b.dataset.metric);
   const pair = selected.size === 2 && selected.has('even') && selected.has('extra');
-  $('#pair').innerHTML = (pair ? '恢复全部' : '只看这两项') + icon('arrow');
-  $('#toggle').textContent = selected.size === strategies.length ? '只看基准' : '全部显示';
+  $('#pair').innerHTML = t(pair ? '恢复全部' : '只看这两项') + icon('arrow');
+  $('#toggle').textContent = t(selected.size === strategies.length ? '只看基准' : '全部显示');
   for (const s of run.results) $(`#row-${s.id}`).setAttribute('aria-pressed', selected.has(s.id));
   drawChart($('#plot'), run, metric, selected, showCost, (index, active, pinned, compact) => {
     const point = run.results[0].points[index];
-    $('#legend-title').textContent = active ? point.date : '期末表现';
-    $('#hint').textContent = active
-      ? pinned
-        ? '已固定 · 再点同月取消'
-        : '点击固定当前月份'
-      : matchMedia('(pointer:coarse)').matches
-        ? '点按图表查看逐月数据'
-        : '悬停查看逐月数据，点击固定';
-    $('#principal').innerHTML = '<i></i>基准累计投入' + (active ? ' ' + money(point.cost) : '');
+    $('#legend-title').textContent = active ? point.date : t('期末表现');
+    $('#hint').textContent = t(
+      active
+        ? pinned
+          ? '已固定 · 再点同月取消'
+          : '点击固定当前月份'
+        : matchMedia('(pointer:coarse)').matches
+          ? '点按图表查看逐月数据'
+          : '悬停查看逐月数据，点击固定',
+    );
+    $('#principal').innerHTML = '<i></i>' + t('基准累计投入') + (active ? ' ' + money(point.cost) : '');
     for (const s of run.results) {
       const p = s.points[index];
       const primary = metric === 'roi' ? pct(p.roi) : metric === 'profit' ? signed(p.profit) : money(p.value);
       const secondary = metric === 'roi' ? money(p.value) : pct(p.roi);
       const el = $(`#val-${s.id}`);
-      if (s.id === 'pause') $('#row-pause small').textContent = `共暂停 ${p.skipped} 个月`;
-      if (s.id === 'extra') $('#row-extra small').textContent = `额外加仓 ${p.additions} 笔`;
+      if (s.id === 'pause')
+        $('#row-pause small').textContent = en
+          ? `${p.skipped} month${p.skipped === 1 ? '' : 's'} paused`
+          : `共暂停 ${p.skipped} 个月`;
+      if (s.id === 'extra')
+        $('#row-extra small').textContent = en
+          ? `${p.additions} extra buy${p.additions === 1 ? '' : 's'}`
+          : `额外加仓 ${p.additions} 笔`;
       el.firstElementChild.textContent = primary;
       el.lastElementChild.textContent = secondary;
       el.lastElementChild.className = metric === 'roi' ? '' : tone(p.roi);
@@ -156,33 +171,55 @@ function summary() {
   const extra = run.results.find((s) => s.id === 'extra');
   const even = run.results.find((s) => s.id === 'even');
   const p = run.p;
-  const subtitles = {
-    high: '每月最高价买入',
-    pause: '',
-    extra: '',
-    ma: `${p.maDays} 日均线 ±${p.band}%`,
-    change: `按上月涨跌调 ${p.tilt}%`,
-    value: `目标年增 ${p.targetGrowth}% · 上限 ${p.cap} 倍`,
-    growth: `每年调增 ${p.raise}%`,
-    even: `每月 ${money(even.cost / run.months, Number.isInteger(run.bonus / run.months) ? 0 : 2)}`,
-  };
+  const monthly = money(even.cost / run.months, Number.isInteger(run.bonus / run.months) ? 0 : 2);
+  const subtitles = en
+    ? {
+        high: t('每月最高价买入'),
+        pause: '',
+        extra: '',
+        ma: `${p.maDays}-day SMA ±${p.band}%`,
+        change: `Monthly tilt ±${p.tilt}%`,
+        value: `${p.targetGrowth}% target · ${p.cap}× cap`,
+        growth: `+${p.raise}% annually`,
+        even: monthly + '/mo',
+      }
+    : {
+        high: '每月最高价买入',
+        pause: '',
+        extra: '',
+        ma: `${p.maDays} 日均线 ±${p.band}%`,
+        change: `按上月涨跌调 ${p.tilt}%`,
+        value: `目标年增 ${p.targetGrowth}% · 上限 ${p.cap} 倍`,
+        growth: `每年调增 ${p.raise}%`,
+        even: `每月 ${monthly}`,
+      };
   $('#legend').innerHTML = run.results
     .map(
       (
         s,
-      ) => `<button class="legendrow" id="row-${s.id}" data-id="${s.id}" style="--c:${s.color}" aria-label="显示${s.name}曲线">
+      ) => `<button class="legendrow" id="row-${s.id}" data-id="${s.id}" style="--c:${s.color}" aria-label="${en ? `Show ${s.name} on chart` : `显示${s.name}曲线`}">
     <span class="check"></span><span><strong>${s.name}</strong><small>${subtitles[s.id]}</small></span>
     <span id="val-${s.id}"><strong></strong><small></small></span></button>`,
     )
     .join('');
   const diff = extra.value - even.value;
-  const contrast =
-    Math.abs(diff) < 0.005
-      ? '两者收益相同'
-      : `回撤加仓${diff > 0 ? '多赚' : '少赚'} <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)}</b>`;
-  $('#insight').innerHTML = run.bonus
-    ? `<b>同本金对比</b>　回撤加仓额外投入 ${money(run.bonus)}，与把这笔钱平均分到 ${run.months} 个月相比，${contrast}。`
-    : '<b>同本金对比</b>　所选区间没有触发加仓，回撤加仓与月高定投结果相同。';
+  if (en) {
+    const gap =
+      Math.abs(diff) < 0.005
+        ? 'finished level with'
+        : `finished <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)} ${diff > 0 ? 'ahead of' : 'behind'}</b>`;
+    $('#insight').innerHTML = run.bonus
+      ? `<b>Equal budget</b> · Dip buying invested an extra ${money(run.bonus)} and ${gap} the plan that spread this extra cash evenly over ${run.months} months.`
+      : '<b>Equal budget</b> · No extra purchases were triggered, so dip buying matched the monthly high plan.';
+  } else {
+    const contrast =
+      Math.abs(diff) < 0.005
+        ? '两者收益相同'
+        : `回撤加仓${diff > 0 ? '多赚' : '少赚'} <b>${money(Math.abs(diff), Math.abs(diff) < 1 ? 2 : 0)}</b>`;
+    $('#insight').innerHTML = run.bonus
+      ? `<b>同本金对比</b>　回撤加仓额外投入 ${money(run.bonus)}，与把这笔钱平均分到 ${run.months} 个月相比，${contrast}。`
+      : '<b>同本金对比</b>　所选区间没有触发加仓，回撤加仓与月高定投结果相同。';
+  }
   drawTable();
 }
 const columns = {
@@ -206,19 +243,19 @@ function drawTable() {
     Object.entries(columns)
       .map(([k, v]) =>
         k === 'name'
-          ? `<th>${v}</th>`
-          : `<th aria-sort="${orderBy === k ? (desc ? 'descending' : 'ascending') : 'none'}"><button data-sort="${k}">${v}<i class="sort"></i></button></th>`,
+          ? `<th>${t(v)}</th>`
+          : `<th aria-sort="${orderBy === k ? (desc ? 'descending' : 'ascending') : 'none'}"><button data-sort="${k}">${t(v)}<i class="sort"></i></button></th>`,
       )
       .join('') +
-    '<th>记录</th></tr>';
+    `<th>${t('记录')}</th></tr>`;
   $('#summary tbody').innerHTML = sorted
     .map(
       (s) => `<tr>
-    <td>${dot(s)}${s.name}${s.id === 'high' ? '<span class="badge">基准</span>' : ''}</td>
+    <td>${dot(s)}${s.name}${s.id === 'high' ? `<span class="badge">${t('基准')}</span>` : ''}</td>
     <td>${s.buys}</td><td>${money(s.cost)}</td><td><b>${money(s.value)}</b></td>
     <td class="${tone(s.profit)}">${signed(s.profit)}</td><td class="${tone(s.roi)}">${pct(s.roi)}</td>
     <td class="${tone(s.rate)}"><b>${pct(s.rate)}</b></td>
-    <td class="${tone(s.matched)}">${signed(s.matched)}</td><td><button class="plain" data-log="${s.id}" aria-label="查看${s.name}明细">明细 ${icon('arrow')}</button></td></tr>`,
+    <td class="${tone(s.matched)}">${signed(s.matched)}</td><td><button class="plain" data-log="${s.id}" aria-label="${en ? `View ${s.name} trades` : `查看${s.name}明细`}">${t('明细')} ${icon('arrow')}</button></td></tr>`,
     )
     .join('');
 }
@@ -235,7 +272,7 @@ function csv(name, lines) {
 }
 function exportSummary() {
   const p = run.p;
-  csv('回测结果', [
+  csv(en ? 'results' : '回测结果', [
     [
       ...Object.values(columns),
       '开始日期',
@@ -251,7 +288,7 @@ function exportSummary() {
       '单月上限倍数',
       '每年递增%',
       '分红再投',
-    ],
+    ].map(t),
     ...sorted.map((s) => [
       s.name,
       s.buys,
@@ -263,24 +300,30 @@ function exportSummary() {
       run.start,
       run.end,
       ...numericFields.map((key) => p[key]),
-      p.reinvest ? '是' : '否',
+      t(p.reinvest ? '是' : '否'),
     ]),
   ]);
 }
 const headers = ['交易日期', '类型', '成交价 ($)', '投入金额 ($)', '买入份额', '累计投入 ($)', '触发条件'];
 const current = () => run.results.find((s) => s.id === $('#strategy').value);
 const option = (val, title) => `<option value="${val}">${title}</option>`;
-function filters() {
+function filters(keep = false) {
+  const event = $('#event').value,
+    year = $('#year').value;
   const s = current();
   $('#event').innerHTML =
-    option('', '全部类型') + [...new Set(s.log.map((r) => r.kind))].map((k) => option(k, k)).join('');
+    option('', t('全部类型')) + [...new Set(s.log.map((r) => r.kind))].map((k) => option(k, t(k))).join('');
   $('#year').innerHTML =
-    option('', '全部年份') +
+    option('', t('全部年份')) +
     [...new Set(s.log.map((r) => r.date.slice(0, 4)))]
       .reverse()
-      .map((k) => option(k, k + ' 年'))
+      .map((k) => option(k, en ? k : k + ' 年'))
       .join('');
-  trades();
+  if (keep === true) {
+    $('#event').value = event;
+    $('#year').value = year;
+  }
+  trades(keep === true ? logPage : 1);
 }
 function trades(page = 1) {
   const s = current(),
@@ -289,26 +332,33 @@ function trades(page = 1) {
   entries = s.log.filter((o) => (!kind || o.kind === kind) && o.date.startsWith(year)).reverse();
   const pages = Math.max(1, Math.ceil(entries.length / pageSize));
   logPage = Math.min(Math.max(1, page), pages);
-  $('#logtotal').textContent = `共 ${entries.length} 条记录 · 筛选内投入 ${money(
+  const invested = money(
     entries.reduce((acc, o) => acc + o.amount, 0),
     2,
-  )} · 策略期末资产 ${money(s.value, 2)}`;
-  $('#trades thead').innerHTML = '<tr>' + headers.map((h) => '<th>' + h + '</th>').join('') + '</tr>';
+  );
+  $('#logtotal').textContent = en
+    ? `${entries.length} record${entries.length === 1 ? '' : 's'} · Filtered contributions ${invested} · Final portfolio value ${money(s.value, 2)}`
+    : `共 ${entries.length} 条记录 · 筛选内投入 ${invested} · 策略期末资产 ${money(s.value, 2)}`;
+  $('#trades thead').innerHTML = '<tr>' + headers.map((h) => '<th>' + t(h) + '</th>').join('') + '</tr>';
   $('#trades tbody').innerHTML =
     entries
       .slice((logPage - 1) * pageSize, logPage * pageSize)
       .map(
         (o) => `<tr>
-    <td>${o.date}</td><td class="${o.kind === '加仓' ? 'pos' : !o.amount ? 'neg' : ''}">${o.kind}</td>
+    <td>${o.date}</td><td class="${o.kind === '加仓' ? 'pos' : !o.amount ? 'neg' : ''}">${t(o.kind)}</td>
     <td>${o.amount ? fmt(o.price, 3) : '—'}</td><td>${fmt(o.amount, 2)}</td><td>${fmt(o.units, 5)}</td><td>${fmt(o.cost, 2)}</td><td>${o.reason}</td></tr>`,
       )
-      .join('') || '<tr><td colspan="7">当前筛选没有记录</td></tr>';
+      .join('') || `<tr><td colspan="7">${t('当前筛选没有记录')}</td></tr>`;
   $('#page').textContent = `${logPage} / ${pages}`;
   $('#prev').disabled = logPage === 1;
   $('#next').disabled = logPage === pages;
   $('#download-trades').disabled = !entries.length;
 }
 function rules() {
+  if (en) {
+    $('#rules').innerHTML = rulesInEnglish(run, data, repo, money, fmt, dot);
+    return;
+  }
   const p = run.p;
   $('#rules').innerHTML = `<h2>策略如何买入</h2>
     <p><b>统一买价</b>故意用当月最贵的盘中价模拟每月定投，比较在不利买价下改变投入规则的效果。只有回撤加仓的额外订单按触发后的下一交易日开盘价成交。月高事后才能确定，未结束月份的结果会变化。</p>
@@ -334,6 +384,7 @@ function rules() {
 }
 
 function route() {
+  const titles = en ? enTitles : zhTitles;
   const key = location.hash.slice(1);
   pageName = Object.hasOwn(titles, key) ? key : 'compare';
   for (const nav of document.querySelectorAll('nav a')) {
@@ -342,23 +393,26 @@ function route() {
   }
   for (const panel of document.querySelectorAll('main section')) panel.hidden = panel.id !== pageName;
   $('#title').textContent = titles[pageName];
-  document.title = titles[pageName] + ' · 标普500 定投实验室';
+  document.title = titles[pageName] + ' · ' + $('.brand').textContent;
   chart();
   window.scrollTo(0, 0);
 }
-function calculate() {
-  run = simulate(data.rows, params);
+function calculate(keepFilters = false) {
+  run = simulate(data.rows, params, en ? 'en' : 'zh');
+  for (const s of run.results) s.name = t(s.name);
+
   const p = run.p;
-  $('#context').innerHTML =
-    `<span>${icon('calendar')}${run.start} 至 ${run.end}</span><span>${run.months} 个月</span><span>每月 ${money(p.amount)}</span><span>${p.reinvest ? '分红再投' : '分红留存'}</span>`;
+  $('#context').innerHTML = en
+    ? `<span>${icon('calendar')}${run.start} – ${run.end}</span><span>${run.months} mo</span><span>${money(p.amount)}/mo</span><span>${p.reinvest ? 'Dividends reinvested' : 'Cash dividends'}</span>`
+    : `<span>${icon('calendar')}${run.start} 至 ${run.end}</span><span>${run.months} 个月</span><span>每月 ${money(p.amount)}</span><span>${p.reinvest ? '分红再投' : '分红留存'}</span>`;
   $('#periods').innerHTML = periods
     .map(
       (m) =>
-        `<button data-months="${m}" aria-pressed="${p.months === m}">${m === 0 ? '全部' : m / 12 + '年'}</button>`,
+        `<button data-months="${m}" aria-pressed="${p.months === m}">${m === 0 ? t('全部') : m / 12 + (en ? 'Y' : '年')}</button>`,
     )
     .join('');
   summary();
-  filters();
+  filters(keepFilters);
   rules();
   saveURL();
   route();
@@ -371,6 +425,48 @@ function tierText() {
     )
     .join('');
 }
+// Native month inputs follow the operating system locale even on an English page.
+function renderMonthPicker(key) {
+  const input = fields[key],
+    picker = $('#' + key + '-picker');
+  picker.hidden = !en;
+  input.hidden = input.disabled = en;
+  input.parentElement.removeAttribute('for');
+  if (!en) return;
+  const [month, year] = picker.querySelectorAll('select');
+  month.id = key + '-month';
+  input.parentElement.htmlFor = month.id;
+  const firstYear = Number(input.min.slice(0, 4)),
+    lastYear = Number(input.max.slice(0, 4));
+  year.innerHTML = Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
+    option(firstYear + i, firstYear + i),
+  ).join('');
+  year.value = input.value.slice(0, 4);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const sync = () => {
+    input.value = year.value + '-' + month.value;
+  };
+  const updateMonths = () => {
+    const current = input.value.slice(5);
+    month.innerHTML = months
+      .map((name, i) => {
+        const id = String(i + 1).padStart(2, '0'),
+          date = year.value + '-' + id;
+        return date < input.min || date > input.max ? '' : option(id, name);
+      })
+      .join('');
+    month.value =
+      current < month.options[0].value
+        ? month.options[0].value
+        : current > month.options[month.options.length - 1].value
+          ? month.options[month.options.length - 1].value
+          : current;
+    sync();
+  };
+  year.onchange = updateMonths;
+  month.onchange = sync;
+  updateMonths();
+}
 function populate(p) {
   for (const k of ['start', 'end']) {
     fields[k].min = minMonth();
@@ -378,6 +474,8 @@ function populate(p) {
   }
   fields.start.value = simulate(data.rows, p).start.slice(0, 7);
   fields.end.value = p.end || maxMonth();
+  renderMonthPicker('start');
+  renderMonthPicker('end');
   for (const k of numericFields) fields[k].value = p[k];
   fields.dividend.value = p.reinvest ? 'yes' : 'no';
   $('#form-error').textContent = '';
@@ -388,7 +486,7 @@ function configure(e) {
   const start = fields.start.value,
     end = fields.end.value;
   if (start > end || start < minMonth() || end > maxMonth()) {
-    $('#form-error').textContent = '起始月份不得晚于截止月份，且需在行情范围内。';
+    $('#form-error').textContent = t('起始月份不得晚于截止月份，且需在行情范围内。');
     return;
   }
   const count = monthIndex(end) - monthIndex(start) + 1;
@@ -462,7 +560,12 @@ function bind() {
       location.hash = 'orders';
     }
   };
-  $('#strategy').innerHTML = strategies.map((s) => option(s.id, s.name)).join('');
+  $('#language').onclick = () => {
+    en = !en;
+    localizePage(en);
+    languageControls();
+    calculate(true);
+  };
   $('#strategy').onchange = filters;
   $('#event').onchange = $('#year').onchange = () => trades();
   $('#prev').onclick = () => {
@@ -475,11 +578,11 @@ function bind() {
   };
   $('#export').onclick = exportSummary;
   $('#download-trades').onclick = () =>
-    csv(current().name + '_买入明细', [
-      headers,
+    csv(current().name + (en ? '_trades' : '_买入明细'), [
+      headers.map(t),
       ...entries.map((o) => [
         o.date,
-        o.kind,
+        t(o.kind),
         o.amount ? o.price : '',
         o.amount.toFixed(6),
         o.units.toFixed(8),
@@ -498,18 +601,29 @@ function bind() {
   $('#options').onsubmit = configure;
   new ResizeObserver(() => chart()).observe($('#plot'));
 }
-async function init() {
-  data = window.SPY_DATA || (await fetch('data/spy.json', { cache: 'no-cache' }).then((r) => r.json()));
-  const last = data.rows.at(-1)[0];
-  const stale = monthlyOverdue(last);
-  $('#updated').textContent = (stale ? '行情待更新 · ' : '数据截至 ') + last;
+function languageControls() {
+  metrics = { value: t('总资产'), profit: t('净收益'), roi: t('收益率') };
+  const active = $('#strategy').value;
+  $('#strategy').innerHTML = strategies.map((s) => option(s.id, t(s.name))).join('');
+  if (active) $('#strategy').value = active;
+  const last = data.rows.at(-1)[0],
+    stale = monthlyOverdue(last);
+  const prefix = en ? (stale ? 'Update due · ' : 'As of ') : stale ? '行情待更新 · ' : '数据截至 ';
+  const label = document.createElement('span');
+  label.textContent = prefix;
+  $('#updated').replaceChildren(label, last);
   $('#updated').classList.toggle('stale', stale);
+}
+async function init() {
+  localizePage(en);
+  data = window.SPY_DATA || (await fetch('data/spy.json', { cache: 'no-cache' }).then((r) => r.json()));
+  languageControls();
   params = readParams();
   bind();
   calculate();
 }
 init().catch((err) => {
   $('#error').hidden = false;
-  $('#error').textContent = '未能加载回测数据，请刷新网页或打开项目根目录的离线展示页。';
+  $('#error').textContent = t('未能加载回测数据，请刷新网页或打开项目根目录的离线展示页。');
   console.error(err);
 });
