@@ -1,0 +1,65 @@
+name: SP500 monthly SPY data and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 09:37 Beijing time on the first, after the previous US month's close.
+    - cron: '37 1 1 * *'
+
+concurrency:
+  group: spy-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Refresh completed sessions
+        if: github.event_name != 'push'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            npm run refresh -- --month-end
+          else
+            npm run refresh
+          fi
+      - run: npm test
+      - run: npm run build
+      - name: Save changed prices and offline page
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet -- docs/data/spy.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add docs/data/spy.json 标普500定投策略对比_展示页.html
+            git commit -m "data: SPY $(date -u +%F)"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: release
+        uses: actions/deploy-pages@v5
